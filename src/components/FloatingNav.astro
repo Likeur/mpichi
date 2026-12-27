@@ -9,6 +9,8 @@ interface Props {
 const lang = Astro.props.lang ?? 'fr';
 const t = useTranslations(lang);
 const path = Astro.url.pathname;
+// La page 404 n’existe qu’à la racine : on renvoie vers l’accueil de chaque langue.
+const isNotFound = /^\/404\/?$/.test(path);
 const bare = stripLocaleFromPath(path);
 const isHome = bare === '/';
 const isRecettes = bare.startsWith('/recettes');
@@ -18,7 +20,7 @@ const isGuides = bare.startsWith('/guides');
 const langOptions = locales.map((locale) => ({
   locale,
   label: localeNames[locale],
-  href: switchLocalePath(path, locale),
+  href: switchLocalePath(isNotFound ? '/' : path, locale),
   current: locale === lang,
 }));
 

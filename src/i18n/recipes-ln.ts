@@ -118,7 +118,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Katanga monene",
       "Kivu"
     ],
-    "body": "En français courant, **bukari = fufu de maïs** (pas le fufu de manioc). Au Grand Katanga on dit bukari ; au Kivu *bugali* ; au Kasaï *bidia* — **un seul geste**, des noms de table différents (voir les variantes). Vue d'ensemble : [guide ya fufu](/ln/guides/fufu/).\n\nÀ l'Ouest, l'équivalent fermenté de manioc est plutôt la [chikwangue](/ln/recettes/chikwangue/) ; le [fufu de manioc](/ln/recettes/fufu-manioc/) reste l'autre grand geste de pâte. Sauces de la région : [matembele aux nguba](/ln/recettes/matembele-katanga/), [kapenta aux tomatisi](/ln/recettes/kapenta-tomatisi/).",
+    "body": "En français courant, **bukari = fufu de maïs** (pas le fufu de manioc). Au Grand Katanga on dit bukari ; au Kivu *bugali* ; au Kasaï *bidia* — **un seul geste**, des noms de table différents (voir les variantes). Vue d'ensemble : [guide ya fufu](/ln/guides/fufu/).\n\nÀ l'Ouest, l'équivalent fermenté de manioc est plutôt la [chikwangue](/ln/recettes/chikwangue/) ; le [fufu de manioc](/ln/recettes/fufu-manioc/) reste l'autre grand geste de pâte. Sauces de la région : [matembele aux nguba](/ln/recettes/matembele-katanga/), [kapenta aux tomatisi](/ln/recettes/kapenta-tomates/).",
     "seoTitle": "bukari fufu — fufu ya maïs (bugali, bidia)",
     "variants": [
       {
@@ -179,7 +179,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "fufu",
       "fermentation"
     ],
-    "body": "La **chikwangue** (ou **kwanga**) est le « pain » de manioc fermenté de nombreuses tables congolaises. La fermentation du manioc cru demande un savoir-faire ; cette fiche part d'une pâte fermentée déjà prête à cuire, plus accessible en ville et en diaspora.\n\nElle accompagne souvent le [pondu](/ln/recettes/pondu/) ou un [liboke de mbisi](/ln/recettes/liboke-mbisi/). Au Katanga, le Ndeko de maïs s'appelle plutôt [bukari](/ln/recettes/bukari-katanga/).",
+    "body": "La **chikwangue** (ou **kwanga**) est le « pain » de manioc fermenté de nombreuses tables congolaises. La fermentation du manioc cru demande un savoir-faire ; cette fiche part d'une pâte fermentée déjà prête à cuire, plus accessible en ville et en diaspora.\n\nElle accompagne souvent le [pondu](/ln/recettes/pondu/) ou un [liboke de mbisi](/ln/recettes/liboke-poisson/). Au Katanga, le Ndeko de maïs s'appelle plutôt [bukari](/ln/recettes/bukari-katanga/).",
     "seoTitle": "chikwangue — pain ya manioc"
   },
   "croquettes-manioc": {
@@ -357,7 +357,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "bœuf",
       "grillade"
     ],
-    "body": "Le **kamundele** est l'encas de rue kinshasaise par excellence : petites brochettes, marinade pimentée, braises vives. L'assaisonnement change d'un vendeur à l'autre.\n\nAutre grillade de partage : le [ntaba (chèvre grillée)](/ln/recettes/ntaba/). Pour un bœuf mijoté plutôt que grillé, voir [nyama ya sauce](/ln/recettes/nyama-ya-sauce/).",
+    "body": "Le **kamundele** est l'encas de rue kinshasaise par excellence : petites brochettes, marinade pimentée, braises vives. L'assaisonnement change d'un vendeur à l'autre.\n\nAutre grillade de partage : le [ntaba (chèvre grillée)](/ln/recettes/ntaba/). Pour un bœuf mijoté plutôt que grillé, voir [nyama ya sauce](/ln/recettes/viande-ya-sauce/).",
     "seoTitle": "kamundele — brochettes kinshasa"
   },
   "kapenta-tomates": {
@@ -590,7 +590,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "oignon",
       "morue"
     ],
-    "body": "**Makayabu** désigne couramment mbisi salé séché en RDC ; l'espèce et la quantité de tomatisi varient selon l'approvisionnement. Le dessalage est l'étape critique : trop de muni, et le plat est difficile à sauver.\n\nServir avec [chikwangue](/ln/recettes/chikwangue/). mbisi ya fumé (pas salé) : [mbisi ya fumé aux tomatisi](/ln/recettes/mbisi-fume-tomatisi/). Autre mbisi de table : [mbisi ya kokalinga](/ln/recettes/mbisi-ya-kokalinga/).",
+    "body": "**Makayabu** désigne couramment mbisi salé séché en RDC ; l'espèce et la quantité de tomatisi varient selon l'approvisionnement. Le dessalage est l'étape critique : trop de muni, et le plat est difficile à sauver.\n\nServir avec [chikwangue](/ln/recettes/chikwangue/). mbisi ya fumé (pas salé) : [mbisi ya fumé aux tomatisi](/ln/recettes/poisson-fume-tomates/). Autre mbisi de table : [mbisi ya kokalinga](/ln/recettes/mbisi-ya-kokalinga/).",
     "seoTitle": "makayabu na tomatisi",
     "variants": [
       {
@@ -665,7 +665,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "friture",
       "rapide"
     ],
-    "body": "Plus la peau du plantain est jaune et tachetée de noir, plus les **makemba** seront douces et caramélisées. Elles accompagnent souvent un [mbisi braisé](/ln/recettes/mbisi-braise-kinkole/) ou des [madesu](/ln/recettes/madesu/). Sans friture : [plantains na mvuke](/ln/recettes/plantains-vapeur/). Plantain vert pilé : [lituma](/ln/recettes/lituma/).",
+    "body": "Plus la peau du plantain est jaune et tachetée de noir, plus les **makemba** seront douces et caramélisées. Elles accompagnent souvent un [mbisi braisé](/ln/recettes/poisson-braise-kinkole/) ou des [madesu](/ln/recettes/madesu/). Sans friture : [plantains na mvuke](/ln/recettes/plantains-vapeur/). Plantain vert pilé : [lituma](/ln/recettes/lituma/).",
     "seoTitle": "makemba — plantains frits"
   },
   "manioc-grille": {
@@ -724,7 +724,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Katanga monene",
       "Lubumbashi"
     ],
-    "body": "Les **matembele** (feuilles de patate douce) se cuisinent dans plusieurs régions ; au Grand Katanga, elles accompagnent couramment le [bukari](/ln/recettes/bukari-katanga/). Autre sauce nguba de feuilles : [fumbwa](/ln/recettes/fumbwa-nguba/).",
+    "body": "Les **matembele** (feuilles de patate douce) se cuisinent dans plusieurs régions ; au Grand Katanga, elles accompagnent couramment le [bukari](/ln/recettes/bukari-katanga/). Autre sauce nguba de feuilles : [fumbwa](/ln/recettes/fumbwa-arachides/).",
     "seoTitle": "matembele na nguba"
   },
   "mayebo": {
@@ -839,7 +839,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "fleuve",
       "Kinshasa"
     ],
-    "body": "Le **mbisi frit** (en lingala : *mbisi ya kokalinga*) convient à plusieurs poissons selon les arrivages. Autre braise : [mbisi braisé à Kinkole](/ln/recettes/mbisi-braise-kinkole/), [capitaine braisé](/ln/recettes/capitaine-braise/).",
+    "body": "Le **mbisi frit** (en lingala : *mbisi ya kokalinga*) convient à plusieurs poissons selon les arrivages. Autre braise : [mbisi braisé à Kinkole](/ln/recettes/poisson-braise-kinkole/), [capitaine braisé](/ln/recettes/capitaine-braise/).",
     "seoTitle": "mbisi frit"
   },
   "mikate": {
@@ -1203,7 +1203,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "grill",
       "pili-pili"
     ],
-    "body": "Le **mbisi braisé** de Kinkole (et Maluku) est un repère de la street food kinshasaise : marinade pimentée, fumée de braise, table près du fleuve. na four ou au grill domestique, gardez une chaleur moyenne pour ne pas dessécher la chair.\n\nAutre grand mbisi de Kinshasa : la [pepe soupe ya ngolo](/ln/recettes/pepe-soupe-ya-ngolo/). En papillote : [liboke de mbisi](/ln/recettes/liboke-mbisi/).",
+    "body": "Le **mbisi braisé** de Kinkole (et Maluku) est un repère de la street food kinshasaise : marinade pimentée, fumée de braise, table près du fleuve. na four ou au grill domestique, gardez une chaleur moyenne pour ne pas dessécher la chair.\n\nAutre grand mbisi de Kinshasa : la [pepe soupe ya ngolo](/ln/recettes/pepe-soupe-ya-ngolo/). En papillote : [liboke de mbisi](/ln/recettes/liboke-poisson/).",
     "seoTitle": "mbisi braisé à Kinkole"
   },
   "pondu": {
@@ -1451,7 +1451,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "lumba-lumba",
       "basilic"
     ],
-    "body": "Le **soso au basilic** (en lingala : *soso ya lumba-lumba*) parfume le soso au basilic congolais — classique du Kasaï. Autre soso : [soso grillé](/ln/recettes/soso-ya-kotumba/), [soso mayo](/ln/recettes/soso-mayo/).",
+    "body": "Le **soso au basilic** (en lingala : *soso ya lumba-lumba*) parfume le soso au basilic congolais — classique du Kasaï. Autre soso : [soso grillé](/ln/recettes/soso-ya-kotumba/), [soso mayo](/ln/recettes/poulet-mayo/).",
     "seoTitle": "soso au basilic — Kasaï"
   },
   "soso-ya-sauce": {
@@ -1520,7 +1520,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Kinshasa",
       "fête"
     ],
-    "body": "Le **soso mayo** n'est ni une moambe ni une sauce ya tomatisi : la liaison froide à la mayonnaise arrive en fin de cuisson. Moutarde et piment se dosent très librement d'un foyer à l'autre.\n\nGrillade : [soso ya kotumba](/ln/recettes/soso-ya-kotumba/). Autre soso de fête : [soso à la moambe](/ln/recettes/moambe-soso/). En sauce ya tomatisi : [soso ya sauce](/ln/recettes/soso-ya-sauce/).",
+    "body": "Le **soso mayo** n'est ni une moambe ni une sauce ya tomatisi : la liaison froide à la mayonnaise arrive en fin de cuisson. Moutarde et piment se dosent très librement d'un foyer à l'autre.\n\nGrillade : [soso ya kotumba](/ln/recettes/soso-ya-kotumba/). Autre soso de fête : [soso à la moambe](/ln/recettes/moambe-poulet/). En sauce ya tomatisi : [soso ya sauce](/ln/recettes/soso-ya-sauce/).",
     "seoTitle": "soso mayo kinshasa"
   },
   "ntaba-sauce": {
@@ -2077,7 +2077,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Kinshasa",
       "street food"
     ],
-    "body": "Le **soso grillé** (en lingala : *soso ya kotumba*) mise sur la marinade et la braise — pas sur une sauce mayo ni une moambe. Pour la mayo : [soso mayo](/ln/recettes/soso-mayo/). Condiment : [sauce pili-pili](/ln/recettes/sauce-pili-pili/).",
+    "body": "Le **soso grillé** (en lingala : *soso ya kotumba*) mise sur la marinade et la braise — pas sur une sauce mayo ni une moambe. Pour la mayo : [soso mayo](/ln/recettes/poulet-mayo/). Condiment : [sauce pili-pili](/ln/recettes/sauce-pili-pili/).",
     "seoTitle": "soso grillé — kotumba"
   },
   "mikila": {
@@ -2115,7 +2115,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "sauce tomate",
       "fête"
     ],
-    "body": "La **mikila** (queue de bœuf) demande du temps : le collagène fond dans la sauce et donne un jus collant, typique des grandes tablées. On la retrouve beaucoup dans la diaspora, où la queue se trouve facilement surgelée.\n\nMoins longue en cuisson : [nyama ya sauce](/ln/recettes/nyama-ya-sauce/). Accompagnement : [fufu de manioc](/ln/recettes/fufu-manioc/).",
+    "body": "La **mikila** (queue de bœuf) demande du temps : le collagène fond dans la sauce et donne un jus collant, typique des grandes tablées. On la retrouve beaucoup dans la diaspora, où la queue se trouve facilement surgelée.\n\nMoins longue en cuisson : [nyama ya sauce](/ln/recettes/viande-ya-sauce/). Accompagnement : [fufu de manioc](/ln/recettes/fufu-manioc/).",
     "seoTitle": "mikila — queue ya bœuf congolaise"
   },
   "makoso": {
@@ -2212,7 +2212,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "accompagnement",
       "rapide"
     ],
-    "body": "Les **plantains na mvuke** (ou bouillis) restent neutres et farineux : ils portent la sauce sans le sucre caramélisé des [makemba](/ln/recettes/makemba/) frites. Quand on les pile, on obtient le [lituma](/ln/recettes/lituma/).\n\nSouvent à table avec un [mbisi braisé](/ln/recettes/mbisi-braise-kinkole/) ou une sauce ya tomatisi.",
+    "body": "Les **plantains na mvuke** (ou bouillis) restent neutres et farineux : ils portent la sauce sans le sucre caramélisé des [makemba](/ln/recettes/makemba/) frites. Quand on les pile, on obtient le [lituma](/ln/recettes/lituma/).\n\nSouvent à table avec un [mbisi braisé](/ln/recettes/poisson-braise-kinkole/) ou une sauce ya tomatisi.",
     "seoTitle": "plantains na vapeur"
   },
   "loso-na-madesu": {
@@ -2283,7 +2283,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "grillade",
       "piment"
     ],
-    "body": "## Origine\n\n**Pili-pili** (aussi écrit piri-piri) désigne pili-pili fort et, par extension, la sauce qui l'accompagne en Afrique centrale et australe. En RDC, ce n'est pas une marque : c'est le condiment de table — piments locaux, ail, parfois tomatisi — dosé foyer par foyer. Le mot circule en lingala et swahili autant qu'en français de Kinshasa.\n\n## À table\n\nLa sauce pili-pili n'est pas un plat : c'est le coup de feu. La tomatisi adoucit, le citron allège. À poser à côté du [soso ya kotumba](/ln/recettes/soso-ya-kotumba/), du [ntaba](/ln/recettes/ntaba/), du [mbisi braisé](/ln/recettes/mbisi-braise-kinkole/) ou des [kamundele](/ln/recettes/kamundele/).",
+    "body": "## Origine\n\n**Pili-pili** (aussi écrit piri-piri) désigne pili-pili fort et, par extension, la sauce qui l'accompagne en Afrique centrale et australe. En RDC, ce n'est pas une marque : c'est le condiment de table — piments locaux, ail, parfois tomatisi — dosé foyer par foyer. Le mot circule en lingala et swahili autant qu'en français de Kinshasa.\n\n## À table\n\nLa sauce pili-pili n'est pas un plat : c'est le coup de feu. La tomatisi adoucit, le citron allège. À poser à côté du [soso ya kotumba](/ln/recettes/soso-ya-kotumba/), du [ntaba](/ln/recettes/ntaba/), du [mbisi braisé](/ln/recettes/poisson-braise-kinkole/) ou des [kamundele](/ln/recettes/kamundele/).",
     "seoTitle": "Sauce pili-pili — origine mpe recette congolaise"
   },
   "sambaza": {
@@ -2317,7 +2317,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "tomatisi",
       "Est"
     ],
-    "body": "Le **sambaza** désigne les petits poissons du lac Tanganyika, très proches du [kapenta](/ln/recettes/kapenta-tomatisi/) selon les marchés et les langues. Frais ou séchés, le rinçage et le muni changent ; la sauce ya tomatisi-aluboka reste le geste du quotidien à l'Est.\n\nAccompagnement typique : [bukari](/ln/recettes/bukari-katanga/). Légume de la région : [matembele](/ln/recettes/matembele-katanga/).",
+    "body": "Le **sambaza** désigne les petits poissons du lac Tanganyika, très proches du [kapenta](/ln/recettes/kapenta-tomates/) selon les marchés et les langues. Frais ou séchés, le rinçage et le muni changent ; la sauce ya tomatisi-aluboka reste le geste du quotidien à l'Est.\n\nAccompagnement typique : [bukari](/ln/recettes/bukari-katanga/). Légume de la région : [matembele](/ln/recettes/matembele-katanga/).",
     "seoTitle": "sambaza — petits poissons ya Tanganyika"
   },
   "ndunda": {
@@ -2449,7 +2449,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "accompagnement",
       "simple"
     ],
-    "body": "L'**igname bouillie** est un féculent neutre qui porte bien les sauces du fleuve et du marché. Moins visible dans les catalogues diaspora que le plantain ou le manioc, elle reste courante dès qu'elle est de saison.\n\nSans friture : [plantains na mvuke](/ln/recettes/plantains-vapeur/). À table avec [mbisi ya fumé aux tomatisi](/ln/recettes/mbisi-fume-tomatisi/) ou [sauce pili-pili](/ln/recettes/sauce-pili-pili/).",
+    "body": "L'**igname bouillie** est un féculent neutre qui porte bien les sauces du fleuve et du marché. Moins visible dans les catalogues diaspora que le plantain ou le manioc, elle reste courante dès qu'elle est de saison.\n\nSans friture : [plantains na mvuke](/ln/recettes/plantains-vapeur/). À table avec [mbisi ya fumé aux tomatisi](/ln/recettes/poisson-fume-tomates/) ou [sauce pili-pili](/ln/recettes/sauce-pili-pili/).",
     "seoTitle": "igname bouillie"
   },
   "taro-mijote": {
@@ -2483,7 +2483,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Cuvette",
       "sauce tomate"
     ],
-    "body": "Le **taro** (souvent appelé malanga selon les marchés) se cuisine après un blanchiment pour adoucir le tubercule. En Cuvette et en forêt, il complète les liboke et les sauces de mbisi.\n\nAutre tubercule : [igname bouillie](/ln/recettes/igname-bouillie/). Papillote du fleuve : [liboke de mbisi](/ln/recettes/liboke-mbisi/).",
+    "body": "Le **taro** (souvent appelé malanga selon les marchés) se cuisine après un blanchiment pour adoucir le tubercule. En Cuvette et en forêt, il complète les liboke et les sauces de mbisi.\n\nAutre tubercule : [igname bouillie](/ln/recettes/igname-bouillie/). Papillote du fleuve : [liboke de mbisi](/ln/recettes/liboke-poisson/).",
     "seoTitle": "taro / malanga mijoté"
   },
   "jus-mangue": {
@@ -2605,7 +2605,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Kinshasa",
       "mayonnaise"
     ],
-    "body": "Le **pain mayonnaise** est l'encas de rue kinshasaise : pas un plat de table, mais un sandwich vite fait entre deux courses. La mayo lie tout ; pili-pili fait le reste.\n\nProche en esprit : [soso mayo](/ln/recettes/soso-mayo/), [kamundele](/ln/recettes/kamundele/). Goûter de rue : [mikate](/ln/recettes/mikate/).",
+    "body": "Le **pain mayonnaise** est l'encas de rue kinshasaise : pas un plat de table, mais un sandwich vite fait entre deux courses. La mayo lie tout ; pili-pili fait le reste.\n\nProche en esprit : [soso mayo](/ln/recettes/poulet-mayo/), [kamundele](/ln/recettes/kamundele/). Goûter de rue : [mikate](/ln/recettes/mikate/).",
     "seoTitle": "pain mayonnaise — sandwich ya rue Kinshasa"
   },
   "beignets-manioc": {
@@ -2668,7 +2668,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "petit-déjeuner",
       "goûter"
     ],
-    "body": "La **bouillie de maïs** est le goûter simple sans nguba — plus légère que la [bouillie d'nguba](/ln/recettes/bouillie-nguba/). L'épaisseur se règle avec mai ; certaines maisons la veulent presque solide.\n\nÀ croquer à côté : [mikate](/ln/recettes/mikate/). À boire : [tangawisi](/ln/recettes/tangawisi/).",
+    "body": "La **bouillie de maïs** est le goûter simple sans nguba — plus légère que la [bouillie d'nguba](/ln/recettes/bouillie-arachide/). L'épaisseur se règle avec mai ; certaines maisons la veulent presque solide.\n\nÀ croquer à côté : [mikate](/ln/recettes/mikate/). À boire : [tangawisi](/ln/recettes/tangawisi/).",
     "seoTitle": "bouillie ya maïs"
   },
   "capitaine-braise": {
@@ -2702,7 +2702,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Kinshasa",
       "fleuve"
     ],
-    "body": "Le **mbisi capitaine braisé** (perche du Nil) est la grillade de fleuve quand le marché propose une belle pièce : plus large que beaucoup de poissons de braise. La fiche [mbisi braisé à Kinkole](/ln/recettes/mbisi-braise-kinkole/) reste le geste de rue générique ; ici l'espèce et la taille guident le temps de cuisson.",
+    "body": "Le **mbisi capitaine braisé** (perche du Nil) est la grillade de fleuve quand le marché propose une belle pièce : plus large que beaucoup de poissons de braise. La fiche [mbisi braisé à Kinkole](/ln/recettes/poisson-braise-kinkole/) reste le geste de rue générique ; ici l'espèce et la taille guident le temps de cuisson.",
     "seoTitle": "mbisi capitaine braisé — perche ya Nil"
   },
   "poisson-mayo": {
@@ -2737,7 +2737,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Kinshasa",
       "frit"
     ],
-    "body": "Comme le [soso mayo](/ln/recettes/soso-mayo/), la mayonnaise arrive **en fin de cuisson** pour ne pas tourner. mbisi mayo se mange surtout en portion de rue ou de fête à Kinshasa ; le pili-pili se dose sans mesure fixe.",
+    "body": "Comme le [soso mayo](/ln/recettes/poulet-mayo/), la mayonnaise arrive **en fin de cuisson** pour ne pas tourner. mbisi mayo se mange surtout en portion de rue ou de fête à Kinshasa ; le pili-pili se dose sans mesure fixe.",
     "seoTitle": "mbisi mayo kinshasa"
   },
   "ngulu-ya-sauce": {
@@ -2872,7 +2872,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Kinshasa",
       "croustillant"
     ],
-    "body": "Le **soso pané** est la version croustillante et frite, pas nappée de mayo ([soso mayo](/ln/recettes/soso-mayo/)) ni grillée ([soso ya kotumba](/ln/recettes/soso-ya-kotumba/)). À Kinshasa on le croise en snack, fête d'enfants et portion de rue.",
+    "body": "Le **soso pané** est la version croustillante et frite, pas nappée de mayo ([soso mayo](/ln/recettes/poulet-mayo/)) ni grillée ([soso ya kotumba](/ln/recettes/soso-ya-kotumba/)). À Kinshasa on le croise en snack, fête d'enfants et portion de rue.",
     "seoTitle": "soso pané kinshasa"
   },
   "saucisse-frites": {
@@ -3002,7 +3002,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "végétal",
       "sauce"
     ],
-    "body": "Cette **sauce d'nguba** (souvent appelée **nguba**) est une base seule : pas de feuilles de fumbwa. Pour matiti dans l'nguba, voir [fumbwa aux nguba](/ln/recettes/fumbwa-nguba/) ou [matembele](/ln/recettes/matembele-katanga/). La [mbika](/ln/recettes/mbika/) utilise des graines de courge, pas l'nguba.",
+    "body": "Cette **sauce d'nguba** (souvent appelée **nguba**) est une base seule : pas de feuilles de fumbwa. Pour matiti dans l'nguba, voir [fumbwa aux nguba](/ln/recettes/fumbwa-arachides/) ou [matembele](/ln/recettes/matembele-katanga/). La [mbika](/ln/recettes/mbika/) utilise des graines de courge, pas l'nguba.",
     "seoTitle": "sauce d'nguba congolaise (nguba)"
   },
   "makemba-na-mbisi": {
@@ -3164,7 +3164,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "tomatisi",
       "Est"
     ],
-    "body": "Les **ndagala** sont les petits poissons associés surtout au **lac Kivu** et à l'Est. Le geste ressemble au [kapenta](/ln/recettes/kapenta-tomatisi/) ou aux [sambaza](/ln/recettes/sambaza/) du Tanganyika, mais le nom, le marché et l'ancrage régional changent.",
+    "body": "Les **ndagala** sont les petits poissons associés surtout au **lac Kivu** et à l'Est. Le geste ressemble au [kapenta](/ln/recettes/kapenta-tomates/) ou aux [sambaza](/ln/recettes/sambaza/) du Tanganyika, mais le nom, le marché et l'ancrage régional changent.",
     "seoTitle": "ndagala na tomatisi — petits poissons ya Kivu"
   },
   "poisson-kivu-grille": {
@@ -3196,7 +3196,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "braise",
       "Goma"
     ],
-    "body": "Autour de **Goma** et de Bukavu, mbisi de lac se grille souvent entier, avec une marinade citron-ail proche des grillades de Kinshasa. La fiche [mbisi braisé à Kinkole](/ln/recettes/mbisi-braise-kinkole/) documente le geste fluvial de la capitale ; ici l'ancrage est **lacustre, Est**.",
+    "body": "Autour de **Goma** et de Bukavu, mbisi de lac se grille souvent entier, avec une marinade citron-ail proche des grillades de Kinshasa. La fiche [mbisi braisé à Kinkole](/ln/recettes/poisson-braise-kinkole/) documente le geste fluvial de la capitale ; ici l'ancrage est **lacustre, Est**.",
     "seoTitle": "mbisi ya lac grillé"
   },
   "kabambale": {
@@ -3228,7 +3228,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "bassin du Congo",
       "sauce tomate"
     ],
-    "body": "Le **kabambale** est une forme de **mbisi séché** du bassin, utilisée comme réserve de marché. Il se distingue du [mbisi ya fumé aux tomatisi](/ln/recettes/mbisi-fume-tomatisi/) (fumé, plus souple) et du [makayabu](/ln/recettes/makayabu/) (morue salée d'importation). Ndeko proche : [missole](/ln/recettes/missole/).",
+    "body": "Le **kabambale** est une forme de **mbisi séché** du bassin, utilisée comme réserve de marché. Il se distingue du [mbisi ya fumé aux tomatisi](/ln/recettes/poisson-fume-tomates/) (fumé, plus souple) et du [makayabu](/ln/recettes/makayabu/) (morue salée d'importation). Ndeko proche : [missole](/ln/recettes/missole/).",
     "seoTitle": "kabambale — mbisi séché"
   },
   "missole": {
@@ -3423,7 +3423,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Est",
       "Kalemie"
     ],
-    "body": "Le **mukeke** désigne, selon les marchés, un grand mbisi du **lac Tanganyika** — pièce de fête quand le port en reçoit. Le geste reste simple : citron, ail, feu. Les petits poissons du même lac sont plutôt [sambaza](/ln/recettes/sambaza/) ou [kapenta](/ln/recettes/kapenta-tomatisi/).\n\nAu Kivu, le Ndeko grillé : [mbisi de lac grillé](/ln/recettes/mbisi-kivu-grille/).",
+    "body": "Le **mukeke** désigne, selon les marchés, un grand mbisi du **lac Tanganyika** — pièce de fête quand le port en reçoit. Le geste reste simple : citron, ail, feu. Les petits poissons du même lac sont plutôt [sambaza](/ln/recettes/sambaza/) ou [kapenta](/ln/recettes/kapenta-tomates/).\n\nAu Kivu, le Ndeko grillé : [mbisi de lac grillé](/ln/recettes/poisson-kivu-grille/).",
     "seoTitle": "mukeke grillé — mbisi ya lac Tanganyika"
   },
   "pilau-kivu": {
@@ -3594,7 +3594,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "lac",
       "mbisi"
     ],
-    "body": "**Tilapia + bugali** : assiette type des bords de lac quand le marché propose du frais. Moins « sauce longue » que le [mbisi moambe](/ln/recettes/mbisi-moambe/) ; plus direct que les [ndagala](/ln/recettes/ndagala-tomatisi/). Pour la pâte seule : [bugali](/ln/recettes/bukari-katanga/).",
+    "body": "**Tilapia + bugali** : assiette type des bords de lac quand le marché propose du frais. Moins « sauce longue » que le [mbisi moambe](/ln/recettes/poisson-moambe/) ; plus direct que les [ndagala](/ln/recettes/ndagala-tomates/). Pour la pâte seule : [bugali](/ln/recettes/bukari-katanga/).",
     "seoTitle": "tilapia grillé avec bugali — Kivu"
   },
   "mbinzo-grillees": {
@@ -3626,7 +3626,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "protéines",
       "saison"
     ],
-    "body": "Les **mbinzo** grillées sont le geste sec, croquant, de saison — distinct des [mbinzo aux tomatisi](/ln/recettes/mbinzo-tomatisi/). Au Kasaï comme au Katanga, on les pose à côté de la pâte. Autre protéine insecte : [brochettes de grillons](/ln/recettes/brochettes-grillons/).",
+    "body": "Les **mbinzo** grillées sont le geste sec, croquant, de saison — distinct des [mbinzo aux tomatisi](/ln/recettes/mbinzo-tomates/). Au Kasaï comme au Katanga, on les pose à côté de la pâte. Autre protéine insecte : [brochettes de grillons](/ln/recettes/brochettes-grillons/).",
     "seoTitle": "mbinzo grillées — chenilles comestibles"
   },
   "mbala-grillee": {
@@ -3759,7 +3759,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Kasaï",
       "bidia"
     ],
-    "body": "Les **haricots à la nguba** (nguba) sont le geste nguba du Kasaï sur les légumineuses — cousins des [madesu](/ln/recettes/madesu/) de l'Ouest et des [maharage](/ln/recettes/haricots-maharage/) de l'Est (plutôt tomatisi). Sauce seule : [sauce nguba](/ln/recettes/sauce-nguba/).",
+    "body": "Les **haricots à la nguba** (nguba) sont le geste nguba du Kasaï sur les légumineuses — cousins des [madesu](/ln/recettes/madesu/) de l'Ouest et des [maharage](/ln/recettes/haricots-maharage/) de l'Est (plutôt tomatisi). Sauce seule : [sauce nguba](/ln/recettes/sauce-arachide/).",
     "seoTitle": "haricots nguba — nguba ya Kasaï"
   },
   "poisson-fume-bidia": {
@@ -3792,7 +3792,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Kasaï",
       "conserve"
     ],
-    "body": "Le **mbisi ya fumé** du Kasaï se colle au bidia comme le [mbisi ya fumé aux tomatisi](/ln/recettes/mbisi-fume-tomatisi/) de l'Ouest. Morceaux plus larges que les [missole](/ln/recettes/missole/) ; autre conserve : [kabambale](/ln/recettes/kabambale/).",
+    "body": "Le **mbisi ya fumé** du Kasaï se colle au bidia comme le [mbisi ya fumé aux tomatisi](/ln/recettes/poisson-fume-tomates/) de l'Ouest. Morceaux plus larges que les [missole](/ln/recettes/missole/) ; autre conserve : [kabambale](/ln/recettes/kabambale/).",
     "seoTitle": "mbisi ya fumé — sauce courte ya Kasaï"
   },
   "pommes-sautees-katanga": {
@@ -3854,7 +3854,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "conserve",
       "tomatisi"
     ],
-    "body": "La **nyama séchée** voyage bien sur les plateaux du Katanga — comme le [kapenta](/ln/recettes/kapenta-tomatisi/) côté lac. Ndeko « frais » en sauce : [nyama ya sauce](/ln/recettes/nyama-ya-sauce/).",
+    "body": "La **nyama séchée** voyage bien sur les plateaux du Katanga — comme le [kapenta](/ln/recettes/kapenta-tomates/) côté lac. Ndeko « frais » en sauce : [nyama ya sauce](/ln/recettes/viande-ya-sauce/).",
     "seoTitle": "nyama séchée — Katanga"
   },
   "loso-sauce-katanga": {
@@ -3956,7 +3956,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "noix de palme",
       "fête"
     ],
-    "body": "Le **bœuf à la moambe** reprend la même sauce palmée que le [soso à la moambe](/ln/recettes/moambe-soso/) et le [mbisi à la moambe](/ln/recettes/mbisi-moambe/) : plus de temps de cuisson, même geste de patience. Accompagnement naturel : [loso à la moambe](/ln/recettes/loso-moambe/) ou [pondu](/ln/recettes/pondu/).",
+    "body": "Le **bœuf à la moambe** reprend la même sauce palmée que le [soso à la moambe](/ln/recettes/moambe-poulet/) et le [mbisi à la moambe](/ln/recettes/poisson-moambe/) : plus de temps de cuisson, même geste de patience. Accompagnement naturel : [loso à la moambe](/ln/recettes/riz-moambe/) ou [pondu](/ln/recettes/pondu/).",
     "seoTitle": "bœuf na moambe"
   },
   "pondu-poisson": {
@@ -4098,7 +4098,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "porc",
       "mafuta ya palmier"
     ],
-    "body": "Le **pondu au porc** (en lingala : *pondu ya ngulu*) place le porc au centre, comme le [pondu au mbisi](/ln/recettes/pondu-mbisi/) le fait avec mbisi. Fiche de base : [pondu](/ln/recettes/pondu/). Porc seul en sauce : [ngulu ya sauce](/ln/recettes/ngulu-ya-sauce/).",
+    "body": "Le **pondu au porc** (en lingala : *pondu ya ngulu*) place le porc au centre, comme le [pondu au mbisi](/ln/recettes/pondu-poisson/) le fait avec mbisi. Fiche de base : [pondu](/ln/recettes/pondu/). Porc seul en sauce : [ngulu ya sauce](/ln/recettes/ngulu-ya-sauce/).",
     "seoTitle": "pondu au porc (pondu ya ngulu)"
   },
   "queue-boeuf-sauce": {
@@ -4133,7 +4133,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "fête",
       "mijoté"
     ],
-    "body": "La **queue de bœuf en sauce** demande du temps : collagène et sauce longue. Plus festive que la [nyama en sauce](/ln/recettes/nyama-ya-sauce/) du quotidien, dans la même famille de mijotés que les [tripes](/ln/recettes/tripes-mijotees/).",
+    "body": "La **queue de bœuf en sauce** demande du temps : collagène et sauce longue. Plus festive que la [nyama en sauce](/ln/recettes/viande-ya-sauce/) du quotidien, dans la même famille de mijotés que les [tripes](/ln/recettes/tripes-mijotees/).",
     "seoTitle": "queue ya bœuf en sauce"
   },
   "makemba-na-soso": {
@@ -4232,7 +4232,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "mokolo na mokolo",
       "tomatisi"
     ],
-    "body": "Le **loso au mbisi** (en lingala : *loso na mbisi*) complète le [loso aux haricots](/ln/recettes/loso-na-madesu/) et le [loso mayonnaise](/ln/recettes/loso-mayonnaise/) : ici mbisi porte le loso. Autre mbisi de table : [pondu au mbisi](/ln/recettes/pondu-mbisi/).",
+    "body": "Le **loso au mbisi** (en lingala : *loso na mbisi*) complète le [loso aux haricots](/ln/recettes/loso-na-madesu/) et le [loso mayonnaise](/ln/recettes/loso-mayonnaise/) : ici mbisi porte le loso. Autre mbisi de table : [pondu au mbisi](/ln/recettes/pondu-poisson/).",
     "seoTitle": "loso au mbisi"
   },
   "ngolo-grille": {
@@ -4265,7 +4265,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "braise",
       "Kinshasa"
     ],
-    "body": "Le **ngolo grillé** est le geste braise du mbisi-chat ; la [pepe soupe ya ngolo](/ln/recettes/pepe-soupe-ya-ngolo/) en est la version soupe. Autre braise du fleuve : [mbisi braisé à Kinkole](/ln/recettes/mbisi-braise-kinkole/). Frit : [mbisi ya kokalinga](/ln/recettes/mbisi-ya-kokalinga/).",
+    "body": "Le **ngolo grillé** est le geste braise du mbisi-chat ; la [pepe soupe ya ngolo](/ln/recettes/pepe-soupe-ya-ngolo/) en est la version soupe. Autre braise du fleuve : [mbisi braisé à Kinkole](/ln/recettes/poisson-braise-kinkole/). Frit : [mbisi ya kokalinga](/ln/recettes/mbisi-ya-kokalinga/).",
     "seoTitle": "ngolo grillé — mbisi-chat"
   },
   "crevettes-fleuve": {
@@ -4299,7 +4299,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "bassin du Congo",
       "fruits de mer"
     ],
-    "body": "Les **crevettes du fleuve** (et des affluents) apparaissent dès que le marché fluvial est bon. Autre petit crustacé / séché du catalogue : [kossa-kossa](/ln/recettes/kossa-kossa/). Papillote mbisi : [liboke de mbisi](/ln/recettes/liboke-mbisi/).",
+    "body": "Les **crevettes du fleuve** (et des affluents) apparaissent dès que le marché fluvial est bon. Autre petit crustacé / séché du catalogue : [kossa-kossa](/ln/recettes/kossa-kossa/). Papillote mbisi : [liboke de mbisi](/ln/recettes/liboke-poisson/).",
     "seoTitle": "crevettes ya fleuve — sauce ya tomatisi"
   },
   "liboke-legumes": {
@@ -4335,7 +4335,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "vapeur",
       "végétal"
     ],
-    "body": "Le **liboke de légumes** applique la technique du [liboke de mbisi](/ln/recettes/liboke-mbisi/) et du [liboke de nyama](/ln/recettes/liboke-nyama/) à une farce végétale — utile les jours sans nyama ou pour équilibrer la table. Autre plat d'aubergines : [aubergines africaines en sauce](/ln/recettes/aubergines-africaines/).",
+    "body": "Le **liboke de légumes** applique la technique du [liboke de mbisi](/ln/recettes/liboke-poisson/) et du [liboke de nyama](/ln/recettes/liboke-viande/) à une farce végétale — utile les jours sans nyama ou pour équilibrer la table. Autre plat d'aubergines : [aubergines africaines en sauce](/ln/recettes/aubergines-africaines/).",
     "seoTitle": "liboke ya légumes"
   },
   "brochettes-boeuf": {
@@ -4730,7 +4730,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Bimasisa aluboka na mafuta 5 minutes. Bakisa tomates mpe cube. Réduire 8 minutes.",
       "Poser mbisi dans la sauce, bakisa mai. Funga mpe mijoter 20 à 25 minutes à feu moyen, en arrosant.",
       "Rectifier l'assaisonnement. nyama ya mbuma doit se détacher facilement.",
-      "Salela na riz, plantain to chikwangue, mpe idéalement une [salade chou-carotte](/recettes/salade-kisangani/)."
+      "Salela na riz, plantain to chikwangue, mpe idéalement une [salade chou-carotte](/ln/recettes/salade-kisangani/)."
     ],
     "tags": [
       "Kisangani",
@@ -4739,7 +4739,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "mijoté",
       "tomatisi"
     ],
-    "body": "Le **mbisi mijoté** porte le geste sauce ya tomatisi du marché du fleuve : moins « braise pure » que le [mbisi braisé](/ln/recettes/mbisi-braise-kinkole/), plus sauce que le [ngolo grillé](/ln/recettes/ngolo-grille/). Sur la même table : [salade chou-carotte](/ln/recettes/salade-kisangani/).",
+    "body": "Le **mbisi mijoté** porte le geste sauce ya tomatisi du marché du fleuve : moins « braise pure » que le [mbisi braisé](/ln/recettes/poisson-braise-kinkole/), plus sauce que le [ngolo grillé](/ln/recettes/ngolo-grille/). Sur la même table : [salade chou-carotte](/ln/recettes/salade-kisangani/).",
     "seoTitle": "mbisi mijoté — sauce ya tomatisi ya fleuve"
   },
   "mbisi-na-kwanga": {
@@ -4763,7 +4763,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Bimasisa oignons mpe ail na mafuta 5 minutes. Bakisa tomatisi, tia muni, poivrer. Réduire 8 minutes.",
       "Bakisa mbisi mpe mai. Mijoter couvert 15 à 20 minutes à feu doux tii nyama ya mbuma soit cuite.",
       "Défunga en fin ya cuisson pour napper d'une sauce courte. Ajuster pili-pili.",
-      "Réfútbisa to griller moke la kwanga (voir aussi [chikwangue grillée](/recettes/chikwangue-grillee/)).",
+      "Réfútbisa to griller moke la kwanga (voir aussi [chikwangue grillée](/ln/recettes/chikwangue-grillee/)).",
       "Salela mbisi mpe sa sauce elongo na ya tranches ya kwanga pour prendre la sauce."
     ],
     "tags": [
@@ -4773,7 +4773,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Kongo-Central",
       "mbisi"
     ],
-    "body": "Le **mbisi avec chikwangue** (en lingala : *mbisi na kwanga*) est l'assiette du Kongo-Central : la pâte de manioc remplace souvent le loso. Autre classique ouest : [fumbwa aux nguba](/ln/recettes/fumbwa-nguba/).",
+    "body": "Le **mbisi avec chikwangue** (en lingala : *mbisi na kwanga*) est l'assiette du Kongo-Central : la pâte de manioc remplace souvent le loso. Autre classique ouest : [fumbwa aux nguba](/ln/recettes/fumbwa-arachides/).",
     "seoTitle": "mbisi mpe chikwangue — Kongo-Central"
   },
   "nsafu-sauce": {
@@ -4831,7 +4831,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Dans la même casserole, bimasisa aluboka 5 minutes. Bakisa ail, gingembre, tomates mpe cube. Réduire 8 minutes.",
       "Remettre nyama, bakisa mai. Tia muni moke. Funga mpe mijoter 50 à 60 minutes à feu doux jusqu'à tendreté.",
       "Défunga pour épaissir la sauce soki esengeli. Rectifier piment mpe sel.",
-      "Bongisa le bugali à part. Salela nyama nappée à côté to sur le bugali, éventuellement na [sukuma](/recettes/sukuma-est/)."
+      "Bongisa le bugali à part. Salela nyama nappée à côté to sur le bugali, éventuellement na [sukuma](/ln/recettes/sukuma-est/)."
     ],
     "tags": [
       "nyama",
@@ -4873,7 +4873,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Bandundu",
       "ndunda ya banane"
     ],
-    "body": "Le **liboke de champignons** applique la technique du [liboke de mbisi](/ln/recettes/liboke-mbisi/) aux champignons de saison — papillote, pas casserole. En sauce ouverte : [mayebo aux tomatisi](/ln/recettes/mayebo/). Autre plat Bandundu : [mbinzo aux tomatisi](/ln/recettes/mbinzo-tomatisi/).",
+    "body": "Le **liboke de champignons** applique la technique du [liboke de mbisi](/ln/recettes/liboke-poisson/) aux champignons de saison — papillote, pas casserole. En sauce ouverte : [mayebo aux tomatisi](/ln/recettes/mayebo/). Autre plat Bandundu : [mbinzo aux tomatisi](/ln/recettes/mbinzo-tomates/).",
     "seoTitle": "liboke ya champignons — maboke"
   },
   "taro-sauce": {
@@ -4907,7 +4907,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Cuvette",
       "sauce"
     ],
-    "body": "Le **taro en sauce nguba** partage le tubercule avec le [taro mijoté](/ln/recettes/taro-mijote/) (sauce ya tomatisi) mais suit la logique de la [sauce nguba](/ln/recettes/sauce-nguba/). Ndeko igname : [igname en sauce](/ln/recettes/igname-sauce/).",
+    "body": "Le **taro en sauce nguba** partage le tubercule avec le [taro mijoté](/ln/recettes/taro-mijote/) (sauce ya tomatisi) mais suit la logique de la [sauce nguba](/ln/recettes/sauce-arachide/). Ndeko igname : [igname en sauce](/ln/recettes/igname-sauce/).",
     "seoTitle": "taro en sauce nguba"
   },
   "jus-tamarin": {
@@ -4957,7 +4957,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "\"Choisir un lot ya jour : odeur franche ya sève fermentée légère, sans moisissure ni goût ya solvant.\"",
       "\"Salela frais, éventuellement moke frais au réfrigérateur (quelques heures). Ne pas bila : la chaleur casse le profil.\"",
       "Consommer le jour même to le lendemain au plus tard ; jeter si l'odeur tourne to si un film inhabituel apparaît.",
-      "\"Accorder na grillades, [mbisi na kwanga](/recettes/mbisi-na-kwanga/), [nsafu](/recettes/nsafu-grilles/) to goûter nature. Boisson alcoolisée : réservée aux adultes.\""
+      "\"Accorder na grillades, [mbisi na kwanga](/ln/recettes/mbisi-na-kwanga/), [nsafu](/ln/recettes/nsafu-grilles/) to goûter nature. Boisson alcoolisée : réservée aux adultes.\""
     ],
     "tags": [
       "malafu",
@@ -4999,7 +4999,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "dessert",
       "goûter"
     ],
-    "body": "Le **gâteau à l'nguba** porte le goût de nguba en version sucrée — distinct de la [bouillie d'nguba](/ln/recettes/bouillie-nguba/) et du [gâteau au manioc](/ln/recettes/gateau-manioc/). En confiserie croquante : [bonbons d'nguba](/ln/recettes/bonbons-nguba/).",
+    "body": "Le **gâteau à l'nguba** porte le goût de nguba en version sucrée — distinct de la [bouillie d'nguba](/ln/recettes/bouillie-arachide/) et du [gâteau au manioc](/ln/recettes/gateau-manioc/). En confiserie croquante : [bonbons d'nguba](/ln/recettes/bonbons-arachide/).",
     "seoTitle": "gâteau nguba — cake congolaise"
   },
   "bananes-caramel": {
@@ -5060,7 +5060,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "fermentation",
       "goûter"
     ],
-    "body": "Le **lait caillé** maison reste une prise lactique courte contrôlée — pas une fermentation hasardeuse. Autres goûters crémeux : [bouillie d'nguba](/ln/recettes/bouillie-nguba/), [bouillie de maïs](/ln/recettes/bouillie-mais/). En dessert fruité : [bananes au caramel](/ln/recettes/bananes-caramel/).",
+    "body": "Le **lait caillé** maison reste une prise lactique courte contrôlée — pas une fermentation hasardeuse. Autres goûters crémeux : [bouillie d'nguba](/ln/recettes/bouillie-arachide/), [bouillie de maïs](/ln/recettes/bouillie-mais/). En dessert fruité : [bananes au caramel](/ln/recettes/bananes-caramel/).",
     "seoTitle": "lait caillé — dessert / boisson"
   },
   "bonbons-arachide": {
@@ -5091,7 +5091,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "confiserie",
       "goûter"
     ],
-    "body": "Les **bonbons d'nguba** sont la version croquante ; le [gâteau à l'nguba](/ln/recettes/gateau-nguba/) reste un cake. Attention au caramel très chaud. Autre goûter frit : [mikate](/ln/recettes/mikate/).",
+    "body": "Les **bonbons d'nguba** sont la version croquante ; le [gâteau à l'nguba](/ln/recettes/gateau-arachide/) reste un cake. Attention au caramel très chaud. Autre goûter frit : [mikate](/ln/recettes/mikate/).",
     "seoTitle": "bonbons d'nguba — confiserie"
   },
   "crevettes-grillees": {
@@ -5122,7 +5122,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "fruits de mer",
       "Kinshasa"
     ],
-    "body": "Les **crevettes grillées** sont le geste braise ; les [crevettes du fleuve en sauce](/ln/recettes/crevettes-fleuve/) mijotent. Autre petite frite / séchée du catalogue : [kossa-kossa](/ln/recettes/kossa-kossa/). mbisi de braise : [Kinkole](/ln/recettes/mbisi-braise-kinkole/).",
+    "body": "Les **crevettes grillées** sont le geste braise ; les [crevettes du fleuve en sauce](/ln/recettes/crevettes-fleuve/) mijotent. Autre petite frite / séchée du catalogue : [kossa-kossa](/ln/recettes/kossa-kossa/). mbisi de braise : [Kinkole](/ln/recettes/poisson-braise-kinkole/).",
     "seoTitle": "crevettes grillées — braises"
   },
   "cotes-porc": {
@@ -5192,7 +5192,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "sauce",
       "fête"
     ],
-    "body": "La **mikila à l'nguba** reprend la queue de la [mikila](/ln/recettes/mikila/) (sauce ya tomatisi) mais suit la logique de la [sauce nguba](/ln/recettes/sauce-nguba/). Plat long, collagène fondant — tablée de fête ou diaspora.",
+    "body": "La **mikila à l'nguba** reprend la queue de la [mikila](/ln/recettes/mikila/) (sauce ya tomatisi) mais suit la logique de la [sauce nguba](/ln/recettes/sauce-arachide/). Plat long, collagène fondant — tablée de fête ou diaspora.",
     "seoTitle": "mikila nguba — queue ya bœuf"
   },
   "chou-kinshasa": {
@@ -5261,7 +5261,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "Kinshasa",
       "grillade"
     ],
-    "body": "Le **soso entier à la braise** insiste sur la volaille ouverte et présentée entière — geste de partage / étal. Les morceaux et la marinade courte restent sur [soso ya kotumba](/ln/recettes/soso-ya-kotumba/). Mayo : [soso mayo](/ln/recettes/soso-mayo/). Condiment : [sauce pili-pili](/ln/recettes/sauce-pili-pili/).",
+    "body": "Le **soso entier à la braise** insiste sur la volaille ouverte et présentée entière — geste de partage / étal. Les morceaux et la marinade courte restent sur [soso ya kotumba](/ln/recettes/soso-ya-kotumba/). Mayo : [soso mayo](/ln/recettes/poulet-mayo/). Condiment : [sauce pili-pili](/ln/recettes/sauce-pili-pili/).",
     "seoTitle": "soso entier grillé — street food Kinshasa"
   },
   "rognons-saute": {
@@ -5330,7 +5330,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "fête",
       "abats"
     ],
-    "body": "La **langue de bœuf en sauce** est un mijoté de fête : long bouillon, puis sauce. Même famille longue que la [queue de bœuf](/ln/recettes/queue-boeuf-sauce/) et la [nyama en sauce](/ln/recettes/nyama-ya-sauce/).",
+    "body": "La **langue de bœuf en sauce** est un mijoté de fête : long bouillon, puis sauce. Même famille longue que la [queue de bœuf](/ln/recettes/queue-boeuf-sauce/) et la [nyama en sauce](/ln/recettes/viande-ya-sauce/).",
     "seoTitle": "langue ya bœuf en sauce"
   },
   "plantain-grille-arachide": {
@@ -5360,7 +5360,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "goûter",
       "street food"
     ],
-    "body": "Le **plantain grillé à l'nguba** est un goûter de braise, distinct des [makemba](/ln/recettes/makemba/) frits. Même famille d'encas que le [maïs grillé](/ln/recettes/mais-grille/) ; douceur nguba aussi dans les [bonbons nguba](/ln/recettes/bonbons-nguba/).",
+    "body": "Le **plantain grillé à l'nguba** est un goûter de braise, distinct des [makemba](/ln/recettes/makemba/) frits. Même famille d'encas que le [maïs grillé](/ln/recettes/mais-grille/) ; douceur nguba aussi dans les [bonbons nguba](/ln/recettes/bonbons-arachide/).",
     "seoTitle": "plantain grillé nguba — goûter diaspora"
   },
   "jus-gingembre-ananas": {
@@ -5453,7 +5453,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "petit-déjeuner",
       "goûter"
     ],
-    "body": "La **bouillie de manioc** reprend le geste de la [bouillie de maïs](/ln/recettes/bouillie-mais/) avec une autre farine — plus neutre, parfois un peu élastique. À ne pas confondre avec la pâte salée [fufu de manioc](/ln/recettes/fufu-manioc/). Cousine nguba : [bouillie d'nguba](/ln/recettes/bouillie-nguba/).",
+    "body": "La **bouillie de manioc** reprend le geste de la [bouillie de maïs](/ln/recettes/bouillie-mais/) avec une autre farine — plus neutre, parfois un peu élastique. À ne pas confondre avec la pâte salée [fufu de manioc](/ln/recettes/fufu-manioc/). Cousine nguba : [bouillie d'nguba](/ln/recettes/bouillie-arachide/).",
     "seoTitle": "bouillie ya manioc"
   },
   "gateau-banane": {
@@ -5486,7 +5486,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
       "dessert",
       "goûter"
     ],
-    "body": "Le **gâteau à la banane** utilise les fruits trop mûrs du marché — distinct des [bananes au caramel](/ln/recettes/bananes-caramel/) et des [beignets de banane](/ln/recettes/beignets-banane/). Autres cakes : [gâteau nguba](/ln/recettes/gateau-nguba/), [gâteau manioc](/ln/recettes/gateau-manioc/).",
+    "body": "Le **gâteau à la banane** utilise les fruits trop mûrs du marché — distinct des [bananes au caramel](/ln/recettes/bananes-caramel/) et des [beignets de banane](/ln/recettes/beignets-banane/). Autres cakes : [gâteau nguba](/ln/recettes/gateau-arachide/), [gâteau manioc](/ln/recettes/gateau-manioc/).",
     "seoTitle": "gâteau banane — cake plantain ou banane douce"
   },
   "galettes-mais": {

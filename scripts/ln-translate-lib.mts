@@ -121,6 +121,13 @@ export function fixLinks(text: string | undefined): string | undefined {
     .replace(/\[([^\]]+)\]\(\/recettes\//g, '[$1](/ln/recettes/');
 }
 
+/** Traduit le texte sans toucher aux URL des liens Markdown (sinon les slugs sont traduits aussi). */
+function keepLinkUrls(text: string, translate: (s: string) => string): string {
+  const urls: string[] = [];
+  const masked = text.replace(/\]\(([^)]+)\)/g, (_, url) => `](§${urls.push(url) - 1}§)`);
+  return translate(masked).replace(/§(\d+)§/g, (_, i) => urls[Number(i)]);
+}
+
 /** Nominal phrase (inside a step) FR → LN */
 function translateFrNP(fr: string): string {
   let s = normApostrophe(fr).trim();
@@ -880,7 +887,7 @@ export function translateFrBody(body: string): string {
   s = s.replace(/ Cousin /gi, ' Ndeko ');
   s = s.replace(/ On le sert /gi, ' Batia yango ');
   s = s.replace(/ souvent avec /gi, ' mbala mingi na ');
-  return translateFrNP(s);
+  return keepLinkUrls(s, translateFrNP);
 }
 
 function pickSourceIndex(i: number, enCount: number, frLen: number): number {
@@ -933,6 +940,11 @@ function usedFrSource(
   return i < frLines.length;
 }
 
+function translateStep(line: string, translate: (s: string) => string): string {
+  const step = keepLinkUrls(line, (s) => polishLn(translate(s)));
+  return fixLinks(step) ?? step;
+}
+
 export function pickAndTranslateLines(
   enLines: string[],
   frLines: string[] | undefined,
@@ -941,9 +953,9 @@ export function pickAndTranslateLines(
   return enLines.map((en, i) => {
     const src = pickSourceLine(i, enLines, frLines, slug);
     if (usedFrSource(i, enLines, frLines, slug) || looksFrench(src)) {
-      return polishLn(translateFrStep(src));
+      return translateStep(src, translateFrStep);
     }
-    return polishLn(translateEnStep(en));
+    return translateStep(en, translateEnStep);
   });
 }
 
