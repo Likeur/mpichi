@@ -28,9 +28,7 @@ export const ui = {
     'favorites.toastAdded': 'Ajouté aux favoris',
     'favorites.toastRemoved': 'Retiré des favoris',
     'favorites.toastError': 'Impossible d’enregistrer le favori',
-    'pwa.offlineReady': 'Catalogue prêt hors connexion',
-    'pwa.needRefresh': 'Nouvelle version disponible',
-    'pwa.reload': 'Actualiser',
+    'pwa.offlineReady': 'Les pages consultées restent disponibles hors connexion',
     'pwa.dismiss': 'Fermer',
     'footer.tagline':
 
@@ -348,9 +346,7 @@ export const ui = {
     'favorites.toastAdded': 'Saved to favorites',
     'favorites.toastRemoved': 'Removed from favorites',
     'favorites.toastError': 'Could not save this favorite',
-    'pwa.offlineReady': 'Catalogue ready offline',
-    'pwa.needRefresh': 'A new version is available',
-    'pwa.reload': 'Reload',
+    'pwa.offlineReady': 'Pages you visit stay available offline',
     'pwa.dismiss': 'Dismiss',
     'footer.tagline':
 
@@ -667,9 +663,7 @@ export const ui = {
     'favorites.toastAdded': 'Ebombami malamu',
     'favorites.toastRemoved': 'Elongolami malamu',
     'favorites.toastError': 'Kobomba yango ekoki te',
-    'pwa.offlineReady': 'Kataloge eyangelami kozanga internet',
-    'pwa.needRefresh': 'Version ya sika ezali',
-    'pwa.reload': 'Kobongola lisusu',
+    'pwa.offlineReady': 'Nkasa oyo otali ekotikala ata internet ezali te',
     'pwa.dismiss': 'Kokanga',
     'footer.tagline':
       'Kataloge ya ba recettes ya Congo oyo elobami na ba gestes na yango, biteni na yango, mpe bato oyo basalaka yango.',

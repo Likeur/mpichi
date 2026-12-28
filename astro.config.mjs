@@ -1,10 +1,14 @@
 // @ts-check
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import AstroPWA from '@vite-pwa/astro';
 import tailwindcss from '@tailwindcss/vite';
 
 const site = process.env.SITE || 'https://mpichi.likeur.xyz';
+
+const offlinePage = readFileSync(new URL('./public/offline.html', import.meta.url));
 
 export default defineConfig({
   site,
@@ -44,18 +48,6 @@ export default defineConfig({
     }),
     AstroPWA({
       registerType: 'prompt',
-      includeAssets: [
-        'favicon.svg',
-        'favicon.png',
-        'favicon-48.png',
-        'favicon-96.png',
-        'apple-touch-icon.png',
-        'icon-192.png',
-        'icon-512.png',
-        'og-default.jpg',
-        'humans.txt',
-        'robots.txt',
-      ],
       manifest: {
         name: 'Mpichi — Catalogue de recettes congolaises',
         short_name: 'Mpichi',
@@ -95,13 +87,82 @@ export default defineConfig({
         ],
       },
       workbox: {
-        navigateFallback: '/404',
-        globPatterns: [
-          '**/*.{css,js,mjs,html,svg,png,ico,txt,webp,woff2,jpg,jpeg,json,webmanifest}',
+        // Seule la page de secours est préchargée ; le reste est gardé à la consultation.
+        // Déclarée ici et non via globPatterns, car le plugin retirerait « .html » de l’URL.
+        globPatterns: [],
+        additionalManifestEntries: [
+          {
+            url: '/offline.html',
+            revision: createHash('md5').update(offlinePage).digest('hex'),
+          },
         ],
-        // Skip bulky LLM dumps and sitemap XML from the offline shell.
-        globIgnores: ['**/llms*.txt', '**/sitemap*.xml'],
+        // Sinon le plugin servirait une page précachée pour toutes les navigations.
+        navigateFallback: undefined,
+        // Actif dès la première visite et à chaque déploiement : les pages venant
+        // du réseau, aucune version n’est à valider par le visiteur.
+        skipWaiting: true,
+        clientsClaim: true,
         runtimeCaching: [
+          {
+            // Pages : navigations classiques et requêtes fetch du ClientRouter.
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && !/\.[a-z0-9]+$/i.test(url.pathname),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'pages',
+              networkTimeoutSeconds: 5,
+              expiration: {
+                maxEntries: 80,
+                maxAgeSeconds: 60 * 60 * 24 * 60,
+                purgeOnQuotaError: true,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+              precacheFallback: {
+                fallbackURL: '/offline.html',
+              },
+              plugins: [
+                {
+                  // Une seule copie par page : sans paramètres ni barre finale.
+                  cacheKeyWillBeUsed: async ({ request }) => {
+                    const { origin, pathname } = new URL(request.url);
+                    return origin + (pathname.replace(/\/+$/, '') || '/');
+                  },
+                },
+              ],
+            },
+          },
+          {
+            // Fichiers au nom haché, donc immuables. Les anciens restent utiles
+            // aux pages conservées avant un déploiement.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/_astro/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'assets',
+              expiration: {
+                maxEntries: 80,
+                purgeOnQuotaError: true,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
+          {
+            urlPattern: ({ request, sameOrigin }) => sameOrigin && request.destination === 'image',
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'images',
+              expiration: {
+                maxEntries: 40,
+                purgeOnQuotaError: true,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'StaleWhileRevalidate',
@@ -129,8 +190,9 @@ export default defineConfig({
             options: {
               cacheName: 'wikimedia-images',
               expiration: {
-                maxEntries: 220,
+                maxEntries: 80,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
+                purgeOnQuotaError: true,
               },
               cacheableResponse: {
                 statuses: [0, 200],
@@ -152,9 +214,6 @@ export default defineConfig({
             },
           },
         ],
-      },
-      experimental: {
-        directoryAndTrailingSlashHandler: true,
       },
       devOptions: {
         enabled: false,
