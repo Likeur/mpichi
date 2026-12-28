@@ -52,6 +52,37 @@ function warn(msg: string) {
   }
 }
 
+// --- Internal links in translations: right locale, existing slug ---
+{
+  const slugs = (dir: string) =>
+    new Set(
+      readdirSync(join(ROOT, 'src/content', dir))
+        .filter((f) => f.endsWith('.md'))
+        .map((f) => f.replace(/\.md$/, '')),
+    );
+  const known: Record<string, Set<string>> = {
+    recettes: slugs('recettes'),
+    guides: slugs('guides'),
+  };
+  const sources = {
+    en: { recipes: recipeTranslationsEn, guides: guideTranslationsEn },
+    ln: { recipes: recipeTranslationsLn, guides: guideTranslationsLn },
+  };
+  for (const [locale, groups] of Object.entries(sources)) {
+    for (const [group, entries] of Object.entries(groups)) {
+      for (const [slug, entry] of Object.entries(entries)) {
+        for (const [, url] of JSON.stringify(entry).matchAll(/\]\((\/[^)]*)\)/g)) {
+          const [, prefix, section, target] = url.split(/[/#?]/);
+          if (prefix !== locale) fail(`${group}-${locale} ${slug}: link outside locale: ${url}`);
+          else if (target && known[section] && !known[section].has(target)) {
+            fail(`${group}-${locale} ${slug}: broken link: ${url}`);
+          }
+        }
+      }
+    }
+  }
+}
+
 // --- Aliases: every slug needs ≥1 lang:ln ---
 {
   const aliases = JSON.parse(

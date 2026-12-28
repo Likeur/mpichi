@@ -5,6 +5,7 @@ import EditorialRecipeCard from '../../components/EditorialRecipeCard.astro';
 import type { Locale } from '../../i18n/config';
 import { localePath, localizeGuide, schemaLanguage, useTranslations } from '../../i18n/utils';
 import { slugFromRecipeId } from '../../lib/recipe-theme';
+import { renderMarkdown } from '../../lib/markdown';
 import { absoluteUrl } from '../../lib/site';
 import { pageCanonical, resolveOrigin } from '../../lib/seo';
 
@@ -26,6 +27,7 @@ const t = useTranslations(lang);
 const { guide } = Astro.props;
 const { Content } = await render(guide);
 const localized = localizeGuide(guide, lang);
+const bodyHtml = localized.body ? await renderMarkdown(localized.body) : undefined;
 const origin = resolveOrigin(Astro.site);
 const pageUrl = pageCanonical(Astro.url.pathname, origin);
 
@@ -133,18 +135,12 @@ const breadcrumbJsonLd = {
   <article class="bg-creme-100 text-earth-900">
     <div class="px-grid-margin max-w-[720px] mx-auto py-12 sm:py-16">
       {
-        (lang === 'en' || lang === 'ln') && localized.body ? (
-          <div class="space-y-5 text-[15px] leading-7 text-earth-900/75 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-light [&_h2]:text-earth-900">
-            {localized.body.split('\n\n').map((block) =>
-              block.startsWith('## ') ? (
-                <h2>{block.slice(3)}</h2>
-              ) : (
-                <p>{block}</p>
-              ),
-            )}
+        bodyHtml ? (
+          <div class="space-y-5 text-[15px] leading-7 text-earth-900/75 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-light [&_h2]:text-earth-900 [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-mpichi-red">
+            <Fragment set:html={bodyHtml} />
           </div>
         ) : (
-          <div class="space-y-5 text-[15px] leading-7 text-earth-900/75 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-light [&_h2]:text-earth-900 [&_p]:text-[15px]">
+          <div class="space-y-5 text-[15px] leading-7 text-earth-900/75 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-light [&_h2]:text-earth-900 [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-mpichi-red [&_p]:text-[15px]">
             <Content />
           </div>
         )

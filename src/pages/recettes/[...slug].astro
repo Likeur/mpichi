@@ -19,6 +19,7 @@ import RecipeVideo from '../../components/RecipeVideo.astro';
 import RecipeVariants from '../../components/RecipeVariants.astro';
 import { absoluteUrl, toIsoDuration } from '../../lib/site';
 import { pageCanonical, resolveOrigin } from '../../lib/seo';
+import { hasInlineMarkdown, renderInlineMarkdown, renderMarkdown, stripInlineMarkdown } from '../../lib/markdown';
 import { regionSlugFromKey } from '../../lib/taxonomy';
 import { pickRelatedRecipes } from '../../lib/related-recipes';
 import {
@@ -48,6 +49,13 @@ const t = useTranslations(lang);
 const { recipe } = Astro.props;
 const { Content } = await render(recipe);
 const localized = localizeRecipe(recipe, lang);
+const bodyHtml = localized.body ? await renderMarkdown(localized.body) : undefined;
+const steps = await Promise.all(
+  localized.steps.map(async (text) => ({
+    text,
+    html: hasInlineMarkdown(text) ? await renderInlineMarkdown(text) : undefined,
+  })),
+);
 const origin = resolveOrigin(Astro.site);
 const pageUrl = pageCanonical(Astro.url.pathname, origin);
 const catalogUrl = absoluteUrl(localePath('/recettes', lang), origin);
@@ -126,7 +134,7 @@ const recipeJsonLd = {
   recipeInstructions: localized.steps.map((text, index) => ({
     '@type': 'HowToStep',
     position: index + 1,
-    text,
+    text: stripInlineMarkdown(text),
   })),
   ...(videoObject ? { video: videoObject } : {}),
   ...(localized.region
@@ -402,12 +410,14 @@ const breadcrumbJsonLd = {
           <h2 class="font-display text-3xl font-light">{t('recipe.steps')}</h2>
           <ol class="mt-6 space-y-6 list-none p-0 counter-reset-none" data-stagger>
             {
-              localized.steps.map((step, i) => (
+              steps.map((step, i) => (
                 <li class="flex gap-4">
                   <span class="font-display text-xl text-mpichi-red/80 tabular-nums shrink-0">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span class="text-earth-900/75 leading-relaxed pt-0.5">{step}</span>
+                  <span class="text-earth-900/75 leading-relaxed pt-0.5 [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-mpichi-red">
+                    {step.html ? <Fragment set:html={step.html} /> : step.text}
+                  </span>
                 </li>
               ))
             }
@@ -428,13 +438,13 @@ const breadcrumbJsonLd = {
       }
 
       {
-        (lang === 'en' || lang === 'ln') && localized.body ? (
-          <div class="mt-16 pt-10 border-t border-earth-900/10 text-earth-900/75 leading-relaxed space-y-4 [&_p]:text-base">
-            <p>{localized.body}</p>
+        bodyHtml ? (
+          <div class="mt-16 pt-10 border-t border-earth-900/10 text-earth-900/75 leading-relaxed space-y-4 [&_p]:text-base [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-mpichi-red">
+            <Fragment set:html={bodyHtml} />
           </div>
         ) : (
           Content && (
-            <div class="mt-16 pt-10 border-t border-earth-900/10 text-earth-900/75 leading-relaxed space-y-4 [&_p]:text-base">
+            <div class="mt-16 pt-10 border-t border-earth-900/10 text-earth-900/75 leading-relaxed space-y-4 [&_p]:text-base [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-mpichi-red">
               <Content />
             </div>
           )
