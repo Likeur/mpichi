@@ -17,6 +17,8 @@ import {
 import { absoluteUrl } from '../lib/site';
 import { pageCanonical, resolveOrigin } from '../lib/seo';
 import { slugFromRecipeId } from '../lib/recipe-theme';
+import type { UiKey } from '../i18n/ui';
+import { RECIPE_CATEGORIES } from '../lib/taxonomy';
 import { regionLabelFromId } from '../lib/taxonomy/index';
 
 interface Props {
@@ -144,6 +146,16 @@ const homeJsonLd = {
 >
   <HeroCarousel slides={heroSlides} />
 
+  <div data-app-only>
+    <nav class="app-chips" aria-label={t('categories.title')}>
+      {
+        RECIPE_CATEGORIES.map((category) => (
+          <a href={localePath(`/categories/${category}`, lang)}>{t(`category.${category}` as UiKey)}</a>
+        ))
+      }
+    </nav>
+  </div>
+
   <section class="py-20 sm:py-28 bg-earth-dark border-t border-white/5">
     <div class="max-w-[1200px] mx-auto pl-6 pr-6 sm:pl-10 sm:pr-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" data-reveal>
@@ -201,7 +213,7 @@ const homeJsonLd = {
     )
   }
 
-  <section class="bg-earth-dark py-14 sm:py-16 border-t border-white/5">
+  <section class="bg-earth-dark py-14 sm:py-16 border-t border-white/5" data-app-hide>
     <div class="px-grid-margin max-w-[1200px] mx-auto flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
       <h2 class="font-display text-3xl sm:text-4xl font-light tracking-tight text-creme-100">
         {t('home.hubs.title')}
@@ -220,7 +232,7 @@ const homeJsonLd = {
     </div>
   </section>
 
-  <section id="heritage" class="bg-creme-50 text-earth-900 py-20 sm:py-28">
+  <section id="heritage" class="bg-creme-50 text-earth-900 py-20 sm:py-28" data-app-hide>
     <div class="px-grid-margin max-w-[1200px] mx-auto">
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-6 items-start">
         <div class="lg:col-span-7 relative" data-reveal>
@@ -259,7 +271,7 @@ const homeJsonLd = {
     </div>
   </section>
 
-  <section class="bg-moss-deep py-20 sm:py-28 overflow-hidden">
+  <section class="bg-moss-deep py-20 sm:py-28 overflow-hidden" data-app-hide>
     <div class="px-grid-margin max-w-[1200px] mx-auto">
       <h2 class="font-display text-4xl sm:text-6xl font-light tracking-tight text-creme-100 max-w-3xl" data-reveal>
         {t('home.process.title')}
@@ -280,7 +292,7 @@ const homeJsonLd = {
     </div>
   </section>
 
-  <section id="carnet" class="bg-creme-100 py-20 sm:py-28">
+  <section id="carnet" class="bg-creme-100 py-20 sm:py-28" data-app-hide>
     <div class="px-grid-margin max-w-[1200px] mx-auto">
       <header class="grid lg:grid-cols-12 gap-6 items-end mb-14" data-stagger>
         <div class="lg:col-span-7">

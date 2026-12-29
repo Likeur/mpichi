@@ -30,6 +30,9 @@ export const ui = {
     'favorites.toastError': 'Impossible d’enregistrer le favori',
     'pwa.offlineReady': 'Les pages consultées restent disponibles hors connexion',
     'pwa.dismiss': 'Fermer',
+    'app.more': 'Plus',
+    'app.back': 'Retour',
+    'app.favorites': 'Favoris',
     'pwa.install': 'Installer Mpichi',
     'pwa.installIos': 'Touchez Partager (dans le menu ⋯ sur les iPhone récents), puis « Sur l’écran d’accueil ». Si l’option n’apparaît pas, touchez « En voir plus ».',
     'footer.tagline':
@@ -350,6 +353,9 @@ export const ui = {
     'favorites.toastError': 'Could not save this favorite',
     'pwa.offlineReady': 'Pages you visit stay available offline',
     'pwa.dismiss': 'Dismiss',
+    'app.more': 'More',
+    'app.back': 'Back',
+    'app.favorites': 'Saved',
     'pwa.install': 'Install Mpichi',
     'pwa.installIos': 'Tap Share (inside the ⋯ menu on recent iPhones), then “Add to Home Screen”. If you don’t see it, expand the list of actions.',
     'footer.tagline':
@@ -669,6 +675,9 @@ export const ui = {
     'favorites.toastError': 'Kobomba yango ekoki te',
     'pwa.offlineReady': 'Nkasa oyo otali ekotikala ata internet ezali te',
     'pwa.dismiss': 'Kokanga',
+    'app.more': 'Misusu',
+    'app.back': 'Zonga',
+    'app.favorites': 'Nabombí',
     'pwa.install': 'Kotya Mpichi na telefone',
     'pwa.installIos': 'Finá Partager (na menu ⋯ na ba iPhone ya sika), sima « Sur l’écran d’accueil ». Soki emonani te, finá « En voir plus ».',
     'footer.tagline':
