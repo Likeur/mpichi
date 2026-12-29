@@ -4,6 +4,7 @@ import 'locomotive-scroll/dist/locomotive-scroll.css';
 import FloatingNav from '../components/FloatingNav.astro';
 import FavoritesInit from '../components/FavoritesInit.astro';
 import AnalyticsInit from '../components/AnalyticsInit.astro';
+import InstallApp from '../components/InstallApp.astro';
 import PwaRegister from '../components/PwaRegister.astro';
 import MpiMascot from '../components/MpiMascot.astro';
 import { ClientRouter } from 'astro:transitions';
@@ -247,6 +248,7 @@ const googleSiteVerification =
           <p class="mt-5 text-sm leading-relaxed text-creme-200/60">
             {t('footer.tagline')}
           </p>
+          <InstallApp lang={lang} />
         </div>
         <div class="flex flex-col gap-3 text-[10px] uppercase tracking-[.16em]">
           <p class="mb-2 text-creme-200/35">{t('footer.explore')}</p>

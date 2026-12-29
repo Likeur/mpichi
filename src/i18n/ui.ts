@@ -30,6 +30,8 @@ export const ui = {
     'favorites.toastError': 'Impossible d’enregistrer le favori',
     'pwa.offlineReady': 'Les pages consultées restent disponibles hors connexion',
     'pwa.dismiss': 'Fermer',
+    'pwa.install': 'Installer Mpichi',
+    'pwa.installIos': 'Touchez le bouton Partager du navigateur, puis « Sur l’écran d’accueil ».',
     'footer.tagline':
 
       'Un catalogue de recettes congolaises racontées par leurs gestes, leurs régions et celles et ceux qui les transmettent.',
@@ -348,6 +350,8 @@ export const ui = {
     'favorites.toastError': 'Could not save this favorite',
     'pwa.offlineReady': 'Pages you visit stay available offline',
     'pwa.dismiss': 'Dismiss',
+    'pwa.install': 'Install Mpichi',
+    'pwa.installIos': 'Tap your browser’s Share button, then “Add to Home Screen”.',
     'footer.tagline':
 
       'A catalogue of Congolese recipes told through their gestures, their regions, and the people who pass them on.',
@@ -665,6 +669,8 @@ export const ui = {
     'favorites.toastError': 'Kobomba yango ekoki te',
     'pwa.offlineReady': 'Nkasa oyo otali ekotikala ata internet ezali te',
     'pwa.dismiss': 'Kokanga',
+    'pwa.install': 'Kotya Mpichi na telefone',
+    'pwa.installIos': 'Finá bouton Partager ya navigateur, sima « Sur l’écran d’accueil ».',
     'footer.tagline':
       'Kataloge ya ba recettes ya Congo oyo elobami na ba gestes na yango, biteni na yango, mpe bato oyo basalaka yango.',
     'footer.explore': 'Kotála',

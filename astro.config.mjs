@@ -53,6 +53,7 @@ export default defineConfig({
         short_name: 'Mpichi',
         description:
           'Mpichi répertorie le catalogue des recettes congolaises de la République démocratique du Congo — gestes, régions et traditions.',
+        id: '/',
         start_url: '/',
         scope: '/',
         display: 'standalone',
@@ -79,10 +80,57 @@ export default defineConfig({
             purpose: 'any',
           },
           {
-            src: '/icon-512.png',
+            src: '/icon-maskable-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
+          },
+        ],
+        shortcuts: [
+          {
+            name: 'Recettes',
+            url: '/recettes',
+            icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Favoris',
+            url: '/favoris',
+            icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Proposer une recette',
+            url: '/proposer',
+            icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+        ],
+        screenshots: [
+          {
+            src: '/screenshots/accueil.jpg',
+            sizes: '1080x1920',
+            type: 'image/jpeg',
+            form_factor: 'narrow',
+            label: 'Accueil de Mpichi',
+          },
+          {
+            src: '/screenshots/catalogue.jpg',
+            sizes: '1080x1920',
+            type: 'image/jpeg',
+            form_factor: 'narrow',
+            label: 'Catalogue des recettes, avec recherche et filtres',
+          },
+          {
+            src: '/screenshots/recette.jpg',
+            sizes: '1080x1920',
+            type: 'image/jpeg',
+            form_factor: 'narrow',
+            label: 'Fiche d’une recette',
+          },
+          {
+            src: '/screenshots/catalogue-large.jpg',
+            sizes: '1280x800',
+            type: 'image/jpeg',
+            form_factor: 'wide',
+            label: 'Catalogue des recettes sur ordinateur',
           },
         ],
       },
