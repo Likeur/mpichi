@@ -1,0 +1,87 @@
+---
+/**
+ * Bouton d’installation de la PWA. Masqué par défaut : il n’apparaît que si le
+ * navigateur propose l’installation, ou sur iOS où elle se fait à la main.
+ */
+import type { Locale } from '../i18n/config';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang?: Locale;
+}
+
+const lang = Astro.props.lang ?? 'fr';
+const t = useTranslations(lang);
+---
+
+<div class="mt-8" data-install-app hidden>
+  <button
+    type="button"
+    class="border border-creme-100/25 px-5 py-3 text-[10px] uppercase tracking-[.16em] text-creme-100 transition-colors hover:border-creme-100/60 hover:text-white"
+    data-install-button
+  >
+    {t('pwa.install')}
+  </button>
+  <p
+    id="install-ios-help"
+    class="mt-4 text-sm leading-relaxed text-creme-200/70"
+    aria-live="polite"
+    data-install-ios
+    hidden
+  >
+    {t('pwa.installIos')}
+  </p>
+</div>
+
+<script>
+  interface InstallPromptEvent extends Event {
+    prompt(): Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  }
+
+  let installPrompt: InstallPromptEvent | undefined;
+
+  const isInstalled = () =>
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
+  // Les iPad récents se présentent comme des Mac, mais avec un écran tactile.
+  const isIos =
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);
+
+  function syncInstallApp() {
+    const root = document.querySelector<HTMLElement>('[data-install-app]');
+    const button = root?.querySelector<HTMLButtonElement>('[data-install-button]');
+    const iosHelp = root?.querySelector<HTMLElement>('[data-install-ios]');
+    if (!root || !button || !iosHelp) return;
+
+    root.hidden = isInstalled() || !(installPrompt || isIos);
+    if (isIos) {
+      button.setAttribute('aria-controls', iosHelp.id);
+      button.setAttribute('aria-expanded', String(!iosHelp.hidden));
+    }
+
+    button.onclick = async () => {
+      if (installPrompt) {
+        // L’invite ne peut servir qu’une fois, quelle que soit la réponse.
+        const prompt = installPrompt;
+        installPrompt = undefined;
+        await prompt.prompt().catch(() => undefined);
+      } else {
+        iosHelp.hidden = !iosHelp.hidden;
+      }
+      syncInstallApp();
+    };
+  }
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    installPrompt = event as InstallPromptEvent;
+    syncInstallApp();
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = undefined;
+    syncInstallApp();
+  });
+  document.addEventListener('astro:page-load', syncInstallApp);
+</script>
