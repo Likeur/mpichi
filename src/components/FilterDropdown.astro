@@ -40,7 +40,7 @@ const onDark = tone === 'cream';
     aria-haspopup="listbox"
     aria-expanded="false"
   >
-    <span class="truncate" data-dropdown-label>{display}</span>
+    <span class="truncate" data-dropdown-label data-name={label}>{display}</span>
     <svg
       class:list={[
         'size-3.5 shrink-0 transition-transform duration-200 ease-out data-[open=true]:rotate-180',

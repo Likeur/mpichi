@@ -1,0 +1,963 @@
+/*
+ * Disposition de l’application installée (téléphone et tablette).
+ * Le site ouvert dans un navigateur n’est pas concerné. Ces règles sont hors
+ * « layer » pour l’emporter sur les classes Tailwind sans modifier les pages.
+ * La condition doit rester identique à celle de src/lib/app-layout.ts.
+ */
+[data-app-shell],
+[data-app-only] {
+  display: none;
+}
+
+@media (display-mode: standalone) and (max-width: 1023px) {
+  :root {
+    --app-top: env(safe-area-inset-top, 0px);
+    --app-bottom: env(safe-area-inset-bottom, 0px);
+    --app-bar: calc(3rem + var(--app-top));
+    --app-tabs: calc(3.5rem + var(--app-bottom));
+    --app-line: rgb(239 229 218 / 0.12);
+    --app-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --spacing-grid-margin: 1.125rem;
+    scroll-padding-top: var(--app-bar);
+  }
+
+  body {
+    overscroll-behavior-y: none;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  [data-site-nav],
+  [data-site-footer],
+  [data-app-hide],
+  a:has(+ div .text-display-hero) {
+    display: none !important;
+  }
+
+  [data-app-only] {
+    display: block;
+  }
+
+  [data-page-main] {
+    padding: var(--app-bar) 0 var(--app-tabs);
+  }
+
+  [data-page-main]:not(:has([data-hero-carousel], [data-not-found])) {
+    background: var(--color-creme-100);
+  }
+
+  /* Les petites capitales du site deviennent lisibles à bout de bras. */
+  [data-page-main] :is([class*='text-[8px]'], [class*='text-[9px]'], [class*='text-[10px]']) {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* Une application affiche son contenu tout de suite. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  a,
+  button,
+  label {
+    touch-action: manipulation;
+  }
+
+  /* Le grain fusionné avec la photo coûte cher à chaque image affichée. */
+  .image-grain::after {
+    content: none;
+  }
+
+  /* En dessous de 16 px, iOS agrandit la page quand on touche un champ. */
+  input,
+  select,
+  textarea {
+    font-size: 1rem !important;
+  }
+
+  /* --- Barre de titre --- */
+  .app-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: 5.5rem 1fr 5.5rem;
+    align-items: center;
+    height: var(--app-bar);
+    padding: var(--app-top) 0.5rem 0;
+    color: var(--color-creme-100);
+    background: var(--color-earth-dark);
+    border-bottom: 1px solid var(--app-line);
+    transition:
+      background-color 200ms,
+      border-color 200ms;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .app-bar__side {
+    display: flex;
+  }
+
+  .app-bar__side--end {
+    justify-content: flex-end;
+  }
+
+  .app-bar__title {
+    overflow: hidden;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-bar__title--brand {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+
+  .app-bar .app-bar__button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: inherit;
+    border-radius: 999px;
+  }
+
+  .app-bar .app-bar__button[data-active='true'] {
+    color: #ff6b78;
+  }
+
+  .app-bar svg,
+  .app-tabs svg,
+  .app-sheet svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .app-bar a svg,
+  .app-bar [data-app-share] svg,
+  .app-tabs svg,
+  .app-sheet svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .app-bar[data-over-hero] {
+    background: linear-gradient(rgb(18 12 9 / 0.7), transparent) border-box;
+    border-color: transparent;
+  }
+
+  .app-bar[data-over-hero] .app-bar__title {
+    visibility: hidden;
+  }
+
+  /* --- Onglets --- */
+  .app-tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: var(--app-tabs);
+    padding-bottom: var(--app-bottom);
+    background: var(--color-earth-900);
+    border-top: 1px solid var(--app-line);
+    view-transition-name: app-tabs;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .app-tabs > * {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    color: rgb(239 229 218 / 0.6);
+  }
+
+  .app-tabs > [aria-current] {
+    color: #ff6b78;
+  }
+
+  .app-tabs__icon {
+    transition: transform 200ms var(--app-ease);
+  }
+
+  .app-tabs > :active .app-tabs__icon {
+    transform: scale(0.86);
+  }
+
+  .app-bar .app-bar__button:active {
+    background: rgb(239 229 218 / 0.14);
+  }
+
+  .app-tabs__icon {
+    position: relative;
+  }
+
+  .app-tabs__label {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-tabs__badge:not([hidden]) {
+    position: absolute;
+    top: -0.25rem;
+    left: 0.9rem;
+    min-width: 1rem;
+    padding: 0 0.25rem;
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1rem;
+    color: #fff;
+    text-align: center;
+    background: var(--color-mpichi-red);
+    border-radius: 999px;
+  }
+
+  /* --- Transitions entre pages : seuls transform et opacity sont animés --- */
+  ::view-transition {
+    background: var(--color-earth-900);
+  }
+
+  /* La page reste inerte tant qu’une animation dure, même invisible. */
+  ::view-transition-group(*) {
+    animation: none;
+  }
+
+  ::view-transition-group(app-tabs) {
+    z-index: 30;
+  }
+
+  ::view-transition-old(app-tabs) {
+    display: none;
+  }
+
+  ::view-transition-new(app-tabs) {
+    animation: none;
+  }
+
+  html[data-app-transition]::view-transition-old(root),
+  html[data-app-transition]::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+
+  html[data-app-transition='tab']::view-transition-new(root) {
+    animation: app-fade-in 140ms ease-out both;
+  }
+
+  html[data-app-transition='push']::view-transition-old(root) {
+    animation: app-behind 340ms var(--app-ease) both;
+  }
+
+  html[data-app-transition='push']::view-transition-new(root) {
+    animation: app-slide 340ms var(--app-ease) both;
+  }
+
+  html[data-app-transition='back']::view-transition-old(root) {
+    z-index: 1;
+    animation: app-slide-out 300ms var(--app-ease) both;
+  }
+
+  html[data-app-transition='back']::view-transition-new(root) {
+    animation: app-return 300ms var(--app-ease) both;
+  }
+
+  /* Chargement lent : un trait défile sous la barre de titre. */
+  [data-app-loading] .app-bar::after {
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 2px;
+    background: #ff6b78;
+    transform-origin: left;
+    animation: app-loading 900ms ease-in-out infinite;
+    content: '';
+  }
+
+  /* --- Menu « Plus » --- */
+  .app-sheet {
+    width: 100%;
+    max-width: 40rem;
+    max-height: 85dvh;
+    margin: auto auto 0;
+    padding: 0;
+    color: var(--color-earth-900);
+    background: var(--color-creme-50);
+    border-radius: 1.25rem 1.25rem 0 0;
+  }
+
+  .app-sheet::backdrop {
+    background: rgb(18 12 9 / 0.6);
+  }
+
+  .app-sheet[open] {
+    animation: app-sheet-in 320ms var(--app-ease);
+  }
+
+  .app-sheet[open]::backdrop {
+    animation: app-fade-in 240ms ease-out;
+  }
+
+  .app-sheet[data-closing]::backdrop {
+    opacity: 0;
+    transition: opacity 220ms ease-out;
+  }
+
+  .app-sheet {
+    overscroll-behavior: contain;
+  }
+
+  .app-sheet__grip {
+    display: block;
+    width: 2.25rem;
+    height: 0.3125rem;
+    margin: 0 auto 0.375rem;
+    background: rgb(18 12 9 / 0.2);
+    border-radius: 999px;
+  }
+
+  .app-sheet__body {
+    outline: none;
+    padding: 0.75rem 1.125rem calc(1rem + var(--app-bottom));
+  }
+
+  .app-sheet li + li {
+    border-top: 1px solid rgb(18 12 9 / 0.1);
+  }
+
+  .app-sheet li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .app-sheet li a[aria-current] {
+    font-weight: 600;
+    color: var(--color-mpichi-red);
+  }
+
+  .app-sheet li svg {
+    width: 1.125rem;
+    opacity: 0.4;
+  }
+
+  .app-sheet p {
+    margin: 1rem 0 0.5rem;
+    font-size: 0.8125rem;
+    color: rgb(18 12 9 / 0.65);
+  }
+
+  .app-sheet__close {
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--color-creme-50);
+    background: var(--color-earth-900);
+    border-radius: 0.875rem;
+  }
+
+  /* --- Sélecteur segmenté : langue, ingrédients / préparation --- */
+  .app-segments {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    padding: 0.1875rem;
+    background: rgb(18 12 9 / 0.08);
+    border-radius: 0.75rem;
+  }
+
+  .app-segments > * {
+    display: grid;
+    place-items: center;
+    min-height: 2.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border-radius: 0.625rem;
+  }
+
+  .app-segments > [aria-current],
+  .app-segments--switch::before {
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(18 12 9 / 0.18);
+  }
+
+  /* Le curseur glisse d’un choix à l’autre. */
+  .app-segments--switch {
+    position: relative;
+  }
+
+  .app-segments--switch::before {
+    position: absolute;
+    inset: 0.1875rem auto 0.1875rem 0.1875rem;
+    width: calc(50% - 0.1875rem);
+    border-radius: 0.625rem;
+    transition: transform 260ms var(--app-ease);
+    content: '';
+  }
+
+  .app-segments--switch:has(> :last-child :checked)::before {
+    transform: translateX(100%);
+  }
+
+  .app-segments--switch > * {
+    position: relative;
+  }
+
+  .app-segments input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .app-segments > :has(:focus-visible) {
+    outline: 2px solid var(--color-mpichi-red);
+  }
+
+  /* --- En-têtes de page --- */
+  [data-page-main] :is(section, header):has(.text-display-hero) {
+    min-height: 0;
+    padding-block: 1rem;
+  }
+
+  [data-page-main] .text-display-hero {
+    font-size: 2rem;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  /* La barre affiche déjà le titre des pages principales. */
+  [data-app-titled] .text-display-hero {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  [data-page-main] section:has(.text-display-hero):not([data-hero-carousel]) p {
+    margin-top: 0.25rem;
+    color: rgb(239 229 218 / 0.75);
+  }
+
+  [data-page-main] section:has(.text-display-hero) .gap-8 {
+    gap: 0;
+  }
+
+  [data-page-main] :is(section, header):has(.text-display-hero) ~ section {
+    padding-block: 1.25rem;
+  }
+
+  /* --- Accueil --- */
+  [data-page-main] [data-hero-carousel] {
+    height: 54svh;
+    min-height: 22rem;
+    margin: 0.75rem var(--spacing-grid-margin) 0;
+    padding: 0;
+    border-radius: 1.25rem;
+  }
+
+  [data-page-main] [data-hero-carousel] > .z-10 {
+    padding: 1.25rem;
+  }
+
+  [data-page-main] [data-hero-carousel] ~ section {
+    padding-block: 1.5rem;
+    border: 0;
+  }
+
+  [data-page-main] [data-hero-carousel] ~ section h2 {
+    font-size: 1.625rem;
+  }
+
+  [data-page-main] [data-hero-carousel] ~ section :is(header, .mb-10) {
+    margin-bottom: 1rem;
+  }
+
+  div:has(> [data-recipe-rail]) {
+    padding-inline: var(--spacing-grid-margin);
+  }
+
+  [data-recipe-rail] {
+    gap: 0.875rem;
+    margin-inline: calc(-1 * var(--spacing-grid-margin));
+    padding-inline: var(--spacing-grid-margin);
+    scroll-padding-inline: var(--spacing-grid-margin);
+  }
+
+  [data-recipe-rail] > a {
+    width: 44vw;
+    max-width: 15rem;
+    animation: none;
+  }
+
+  [data-recipe-rail] > a > div:first-child {
+    border-radius: 1rem;
+  }
+
+  [data-recipe-rail] > a > p {
+    margin-top: 0.625rem;
+    font-size: 1.125rem;
+  }
+
+  .app-chips {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem var(--spacing-grid-margin) 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  :is(.app-chips, [data-recipe-rail]) a,
+  [data-page-main] button {
+    transition:
+      transform 200ms var(--app-ease),
+      background-color 150ms,
+      color 150ms;
+  }
+
+  :is(.app-chips, [data-recipe-rail]) a:active,
+  [data-page-main] button:active {
+    transform: scale(0.96);
+  }
+
+  .app-chips a {
+    flex: none;
+    padding: 0.625rem 1rem;
+    font-size: 0.9375rem;
+    color: var(--color-creme-100);
+    background: rgb(239 229 218 / 0.1);
+    border-radius: 999px;
+  }
+
+  /* --- Recettes en liste --- */
+  ul:has(> li > [data-recipe-card]) {
+    gap: 0;
+  }
+
+  [data-recipe-card] {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 0.875rem;
+    padding: 0.75rem 2.75rem 0.75rem 0;
+    border-bottom: 1px solid rgb(18 12 9 / 0.1);
+  }
+
+  [data-recipe-card] > div:first-child {
+    position: static;
+    grid-row: 1 / -1;
+    background: none;
+  }
+
+  [data-recipe-card]:has(> h3 a:active) {
+    background: rgb(18 12 9 / 0.06);
+  }
+
+  [data-recipe-card] img {
+    background: rgb(18 12 9 / 0.08);
+    aspect-ratio: 1;
+    border-radius: 0.875rem;
+  }
+
+  [data-recipe-card] > div:first-child > div {
+    top: 50%;
+    right: -0.25rem;
+    transform: translateY(-50%);
+  }
+
+  [data-recipe-card] [data-favorite-toggle] {
+    width: 2.75rem;
+    height: 2.75rem;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  [data-recipe-card] [data-favorite-toggle]:not([data-active='true']) {
+    color: rgb(18 12 9 / 0.45);
+  }
+
+  [data-recipe-card] > h3 {
+    align-self: end;
+    margin: 0;
+    font-size: 1.1875rem;
+    line-height: 1.2;
+  }
+
+  /* Toute la ligne ouvre la recette ; le favori reste au-dessus. */
+  [data-recipe-card] > h3 a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  [data-recipe-card] > p {
+    margin: 0.25rem 0 0;
+    padding: 0;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    color: rgb(18 12 9 / 0.65);
+    text-transform: none;
+    border: 0;
+  }
+
+  [data-recipe-card] > p.line-clamp-2 {
+    display: none;
+  }
+
+  /* --- Catalogue : recherche et filtres toujours visibles --- */
+  [data-recipe-search] > section:first-child {
+    position: sticky;
+    top: var(--app-bar);
+    z-index: 40;
+    padding-block: 0.75rem 0.625rem;
+  }
+
+  /* Au-dessus des onglets tant qu’un choix est affiché, fermeture comprise. */
+  [data-recipe-search] > section:first-child:has([data-dropdown-panel]:not([hidden])) {
+    z-index: 60;
+  }
+
+  [data-recipe-filters] [data-dropdown]:has(> [data-dropdown-panel]:not([hidden])) {
+    z-index: 50;
+  }
+
+  /* Avant le premier tri, n’afficher que la première page des 157 recettes. */
+  [data-recipe-search]:not([data-search-ready]) [data-recipe-item]:nth-child(n + 16) {
+    display: none;
+  }
+
+  [data-recipe-search] > section:first-child [data-stagger],
+  [data-recipe-filters] [data-dropdown] > span:first-child {
+    display: none;
+  }
+
+  [data-recipe-search] > section:first-child label {
+    max-width: none;
+    margin: 0;
+  }
+
+  [data-recipe-search] label > svg {
+    left: 0.875rem;
+  }
+
+  [data-recipe-search] [data-search-input] {
+    height: 2.75rem;
+    padding-inline: 2.5rem;
+    background: rgb(239 229 218 / 0.1);
+    border: 0;
+    border-radius: 0.875rem;
+  }
+
+  [data-recipe-filters] {
+    margin-top: 0.625rem;
+  }
+
+  [data-recipe-filters] > div:first-child {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  [data-recipe-filters] > div:first-child {
+    margin: 0;
+  }
+
+  [data-recipe-filters] > div + div {
+    margin: 0.5rem 0 0;
+  }
+
+  [data-recipe-filters] :is([data-search-status], [data-filters-reset]) {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    color: rgb(239 229 218 / 0.7);
+    text-transform: none;
+  }
+
+  [data-recipe-filters] [data-dropdown-trigger] {
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgb(239 229 218 / 0.25);
+    border-radius: 999px;
+  }
+
+  /* Sans choix, la pastille porte le nom du filtre plutôt que « Tous ». */
+  [data-recipe-filters] [data-dropdown-value=''] [data-dropdown-label] {
+    font-size: 0;
+  }
+
+  [data-recipe-filters] [data-dropdown-value=''] [data-dropdown-label]::before {
+    font-size: 0.875rem;
+    content: attr(data-name);
+  }
+
+  [data-recipe-filters] [data-dropdown]:not([data-dropdown-value='']) [data-dropdown-trigger] {
+    color: var(--color-earth-900);
+    background: var(--color-creme-100);
+  }
+
+  [data-recipe-filters] [data-dropdown]:not([data-dropdown-value='']) [data-dropdown-chevron] {
+    color: inherit;
+  }
+
+  [data-recipe-filters] [data-dropdown-panel] {
+    position: fixed;
+    inset: auto 0 0;
+    max-height: 60dvh;
+    padding: 0.75rem 0 calc(0.75rem + var(--app-bottom));
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    box-shadow: none;
+    opacity: 1;
+    transition: transform 280ms var(--app-ease);
+  }
+
+  [data-recipe-filters] [data-dropdown-panel][data-state='closed'] {
+    transform: translateY(100%);
+  }
+
+  [data-recipe-filters] [data-dropdown]::before {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: rgb(18 12 9 / 0.6);
+    opacity: 0;
+    transition: opacity 240ms ease-out;
+    touch-action: none;
+    content: '';
+  }
+
+  [data-recipe-filters] [data-dropdown][data-open='true']::before {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  [data-recipe-filters] [data-dropdown-option]:active {
+    background: rgb(18 12 9 / 0.08);
+    transform: none;
+  }
+
+  [data-recipe-filters] [data-dropdown-option] {
+    min-height: 3rem;
+    padding-inline: 1.125rem;
+    align-items: center;
+    font-size: 1.0625rem;
+  }
+
+  [data-recipe-filters] [data-dropdown-option][data-selected='true']::after {
+    margin-left: auto;
+    color: var(--color-mpichi-red);
+    content: '✓';
+  }
+
+  [data-recipe-search] > section:nth-child(2) {
+    padding-block: 0.25rem 1.5rem;
+  }
+
+  [data-pagination]:not([hidden]) {
+    margin-top: 1.25rem;
+    padding-top: 0;
+    border: 0;
+  }
+
+  [data-pagination] button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* --- Fiche recette et guide : photo bord à bord, contenu en feuille --- */
+  [data-page-main]:has(> [data-app-hero]) {
+    padding-top: 0;
+  }
+
+  [data-page-main] > [data-app-hero] {
+    min-height: 58svh;
+    padding: 0;
+  }
+
+  [data-app-hero] > .px-grid-margin {
+    padding-block: calc(var(--app-bar) + 3rem) 3.75rem;
+  }
+
+  [data-app-hero] .text-display-hero + p {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  [data-app-hero] .mt-10,
+  [data-app-hero] .mt-8 {
+    gap: 1rem;
+    margin-top: 0;
+  }
+
+  [data-app-hero] a[target='_blank'] {
+    bottom: 1.75rem;
+    font-size: 0.6875rem;
+  }
+
+  [data-app-hero] + article {
+    position: relative;
+    z-index: 1;
+    margin-top: -1.25rem;
+    border-radius: 1.25rem 1.25rem 0 0;
+  }
+
+  [data-app-hero] + article > div {
+    padding-top: 1.25rem;
+  }
+
+  [data-app-hero] dl {
+    font-size: 0.6875rem;
+    letter-spacing: 0;
+    text-transform: none;
+    gap: 0.625rem 1rem;
+    padding-top: 0.75rem;
+  }
+
+  [data-app-hero] dl > div {
+    grid-column: auto;
+  }
+
+  [data-app-hero] dt {
+    color: rgb(239 229 218 / 0.7);
+  }
+
+  [data-app-hero] dd {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+
+  [data-recipe-actions] {
+    margin-bottom: 1rem;
+    padding: 0;
+    border: 0;
+  }
+
+  [data-recipe-actions] [role='group'] {
+    justify-content: center;
+  }
+
+  [data-recipe-actions] [role='group'] button {
+    width: 2.75rem;
+    height: 2.75rem;
+    background: rgb(18 12 9 / 0.06);
+    border-radius: 999px;
+  }
+
+  [data-recipe-panels] > [data-app-only] {
+    position: sticky;
+    top: var(--app-bar);
+    z-index: 5;
+    padding-block: 0.5rem;
+    background: var(--color-creme-100);
+  }
+
+  [data-panel] {
+    padding-top: 0.75rem;
+    animation: app-fade-in 200ms ease-out;
+  }
+
+  [data-recipe-panels]:has([value='steps']:checked) [data-panel='ingredients'],
+  [data-recipe-panels]:has([value='ingredients']:checked) [data-panel='steps'] {
+    display: none;
+  }
+
+  [data-panel] > h2 {
+    display: none;
+  }
+
+  [data-panel] > :is(ul, ol) {
+    margin-top: 0;
+  }
+
+  /* --- Messages : au-dessus des onglets --- */
+  #pwa-toast,
+  [data-favorites-toast-root] {
+    bottom: var(--app-tabs);
+  }
+}
+
+@media (display-mode: standalone) and (min-width: 640px) and (max-width: 1023px) {
+  ul:has(> li > [data-recipe-card]) {
+    column-gap: 2rem;
+  }
+
+  [data-recipe-rail] > a {
+    width: 15rem;
+  }
+}
+
+@keyframes app-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Nouvelle page : arrive de la droite. */
+@keyframes app-slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* Page quittée : recule légèrement derrière la nouvelle. */
+@keyframes app-behind {
+  to {
+    opacity: 0.6;
+    transform: translateX(-28%);
+  }
+}
+
+/* Retour : la page repart à droite et découvre la précédente. */
+@keyframes app-slide-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes app-return {
+  from {
+    opacity: 0.6;
+    transform: translateX(-28%);
+  }
+}
+
+@keyframes app-loading {
+  from {
+    transform: translateX(-60%) scaleX(0.4);
+  }
+  to {
+    transform: translateX(100%) scaleX(0.6);
+  }
+}
+
+@keyframes app-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}

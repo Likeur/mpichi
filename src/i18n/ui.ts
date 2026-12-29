@@ -30,6 +30,11 @@ export const ui = {
     'favorites.toastError': 'Impossible d’enregistrer le favori',
     'pwa.offlineReady': 'Les pages consultées restent disponibles hors connexion',
     'pwa.dismiss': 'Fermer',
+    'app.more': 'Plus',
+    'app.back': 'Retour',
+    'app.favorites': 'Favoris',
+    'pwa.install': 'Installer Mpichi',
+    'pwa.installIos': 'Touchez Partager (dans le menu ⋯ sur les iPhone récents), puis « Sur l’écran d’accueil ». Si l’option n’apparaît pas, touchez « En voir plus ».',
     'footer.tagline':
 
       'Un catalogue de recettes congolaises racontées par leurs gestes, leurs régions et celles et ceux qui les transmettent.',
@@ -84,7 +89,7 @@ export const ui = {
     'home.carnet.body':
       'Trois portes d’entrée dans une cuisine congolaise plurielle, de la feuille de manioc au poisson du fleuve.',
     'recipes.title': 'Recettes',
-    'recipes.pageTitle': 'Recettes congolaises — catalogue searchable',
+    'recipes.pageTitle': 'Recettes congolaises — catalogue et recherche',
     'recipes.hero': 'Les recettes.',
     'recipes.intro':
       'Recherchez par nom local (saka-saka, mwamba, kwanga…) ou par région : le catalogue Mpichi répertorie gestes, territoires et histoires.',
@@ -348,6 +353,11 @@ export const ui = {
     'favorites.toastError': 'Could not save this favorite',
     'pwa.offlineReady': 'Pages you visit stay available offline',
     'pwa.dismiss': 'Dismiss',
+    'app.more': 'More',
+    'app.back': 'Back',
+    'app.favorites': 'Saved',
+    'pwa.install': 'Install Mpichi',
+    'pwa.installIos': 'Tap Share (inside the ⋯ menu on recent iPhones), then “Add to Home Screen”. If you don’t see it, expand the list of actions.',
     'footer.tagline':
 
       'A catalogue of Congolese recipes told through their gestures, their regions, and the people who pass them on.',
@@ -665,6 +675,11 @@ export const ui = {
     'favorites.toastError': 'Kobomba yango ekoki te',
     'pwa.offlineReady': 'Nkasa oyo otali ekotikala ata internet ezali te',
     'pwa.dismiss': 'Kokanga',
+    'app.more': 'Misusu',
+    'app.back': 'Zonga',
+    'app.favorites': 'Nabombí',
+    'pwa.install': 'Kotya Mpichi na telefone',
+    'pwa.installIos': 'Finá Partager (na menu ⋯ na ba iPhone ya sika), sima « Sur l’écran d’accueil ». Soki emonani te, finá « En voir plus ».',
     'footer.tagline':
       'Kataloge ya ba recettes ya Congo oyo elobami na ba gestes na yango, biteni na yango, mpe bato oyo basalaka yango.',
     'footer.explore': 'Kotála',

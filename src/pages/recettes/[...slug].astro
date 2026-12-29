@@ -187,7 +187,7 @@ const breadcrumbJsonLd = {
   type="article"
   jsonLd={[recipeJsonLd, breadcrumbJsonLd]}
 >
-  <header class="relative min-h-[70svh] flex items-end overflow-hidden" data-nav-surface="dark">
+  <header class="relative min-h-[70svh] flex items-end overflow-hidden" data-nav-surface="dark" data-app-hero>
     <img
       src={localized.image.replace(/([?&]width=)\d+/, '$11200')}
       srcset={`${localized.image.replace(/([?&]width=)\d+/, '$1720')} 720w, ${localized.image.replace(/([?&]width=)\d+/, '$11200')} 1200w, ${localized.image.replace(/([?&]width=)\d+/, '$11600')} 1600w`}
@@ -302,6 +302,7 @@ const breadcrumbJsonLd = {
     <div class="px-grid-margin max-w-[1050px] mx-auto py-10 sm:py-16">
       <div
         class="mb-10 flex flex-col gap-5 border-b border-earth-900/12 pb-6 sm:flex-row sm:items-center sm:justify-between"
+        data-recipe-actions
         data-print-hide
         data-reveal-static
       >
@@ -359,7 +360,7 @@ const breadcrumbJsonLd = {
             </svg>
           </button>
         </div>
-        <div class="flex items-center gap-5">
+        <div class="flex items-center gap-5" data-app-hide>
           <FavoriteButton slug={localized.slug} lang={lang} variant="ink" showLabel />
           <button
             type="button"
@@ -389,8 +390,15 @@ const breadcrumbJsonLd = {
         </div>
       </div>
 
+      <div data-recipe-panels>
+      <div data-app-only>
+        <div class="app-segments app-segments--switch">
+          <label><input type="radio" name="recipe-panel" value="ingredients" checked />{t('recipe.ingredients')}</label>
+          <label><input type="radio" name="recipe-panel" value="steps" />{t('recipe.steps')}</label>
+        </div>
+      </div>
       <div class="grid md:grid-cols-12 gap-14 md:gap-8" data-stagger>
-        <section class="md:col-span-4" data-reveal-static>
+        <section class="md:col-span-4" data-panel="ingredients" data-reveal-static>
           <h2 class="font-display text-3xl font-light">{t('recipe.ingredients')}</h2>
           <ul class="mt-6 space-y-3 text-earth-900/75 list-none p-0" data-stagger>
             {
@@ -406,7 +414,7 @@ const breadcrumbJsonLd = {
           </ul>
         </section>
 
-        <section class="md:col-span-7 md:col-start-6" data-reveal-static>
+        <section class="md:col-span-7 md:col-start-6" data-panel="steps" data-reveal-static>
           <h2 class="font-display text-3xl font-light">{t('recipe.steps')}</h2>
           <ol class="mt-6 space-y-6 list-none p-0 counter-reset-none" data-stagger>
             {
@@ -423,6 +431,7 @@ const breadcrumbJsonLd = {
             }
           </ol>
         </section>
+      </div>
       </div>
 
       {
@@ -476,7 +485,7 @@ const breadcrumbJsonLd = {
         )
       }
 
-      <div class="mt-16 pt-8 border-t border-earth-900/12" data-print-hide>
+      <div class="mt-16 pt-8 border-t border-earth-900/12" data-app-hide data-print-hide>
         <PillButton href={localePath('/recettes', lang)} label={t('recipe.backCta')} variant="ink" />
       </div>
     </div>

@@ -372,8 +372,9 @@ const catalogJsonLd = {
       panel.dataset.state = 'closed';
 
       const finish = () => {
-        panel.hidden = true;
         panel.removeEventListener('transitionend', onEnd);
+        if (dropdown.dataset.open === 'true') return; // Rouvert entre-temps.
+        panel.hidden = true;
       };
 
       const onEnd = (event: TransitionEvent) => {
@@ -387,7 +388,7 @@ const catalogJsonLd = {
       }
 
       panel.addEventListener('transitionend', onEnd);
-      window.setTimeout(finish, 220);
+      window.setTimeout(finish, 320);
     };
 
     const closeAll = (except?: HTMLElement) => {
@@ -441,7 +442,8 @@ const catalogJsonLd = {
       if (currentPage > 1) url.searchParams.set('page', String(currentPage));
       else url.searchParams.delete('page');
 
-      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+      // On garde l’état d’Astro (position dans l’historique et défilement).
+      window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
     };
 
     /** First / last + fenêtre autour de la page courante, avec « … » au milieu. */
@@ -581,6 +583,11 @@ const catalogJsonLd = {
         else openDropdown(dropdown);
       });
 
+      // Dans l’application, le fond assombri appartient au filtre : le toucher le ferme.
+      dropdown.addEventListener('click', (event) => {
+        if (event.target === dropdown) closeDropdown(dropdown);
+      });
+
       options.forEach((option) => {
         option.addEventListener('click', () => {
           setDropdownValue(dropdown.dataset.dropdownName ?? '', option.dataset.value ?? '');
@@ -641,5 +648,7 @@ const catalogJsonLd = {
     update({ keepPage: true });
   }
 
+  // Dès l’échange des pages, pour que la transition montre déjà la liste filtrée.
+  document.addEventListener('astro:after-swap', initRecipeSearch);
   document.addEventListener('astro:page-load', initRecipeSearch);
 </script>

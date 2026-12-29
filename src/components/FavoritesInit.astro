@@ -168,5 +168,6 @@ const t = useTranslations(lang);
   }
 
   initFavorites();
+  document.addEventListener('astro:after-swap', syncFavoriteUi);
   document.addEventListener('astro:page-load', initFavorites);
 </script>

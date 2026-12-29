@@ -1,15 +1,18 @@
 ---
 import '../styles/global.css';
+import '../styles/app.css';
 import 'locomotive-scroll/dist/locomotive-scroll.css';
+import AppShell from '../components/AppShell.astro';
 import FloatingNav from '../components/FloatingNav.astro';
 import FavoritesInit from '../components/FavoritesInit.astro';
 import AnalyticsInit from '../components/AnalyticsInit.astro';
+import InstallApp from '../components/InstallApp.astro';
 import PwaRegister from '../components/PwaRegister.astro';
 import MpiMascot from '../components/MpiMascot.astro';
 import { ClientRouter } from 'astro:transitions';
 import { pwaInfo } from 'virtual:pwa-info';
 import type { Locale } from '../i18n/config';
-import { localePath, useTranslations } from '../i18n/utils';
+import { localePath, stripLocaleFromPath, useTranslations } from '../i18n/utils';
 import {
   defaultOgImage,
   hreflangUrls,
@@ -45,6 +48,9 @@ const {
 } = Astro.props;
 const fullTitle =
   title === t('meta.homeTitle') ? t('meta.siteName') : `${title} | Mpichi`;
+// Pages dont la barre de l’application affiche déjà le titre (ex. /recettes, pas l’accueil ni une fiche).
+const isAppTitled =
+  stripLocaleFromPath(Astro.url.pathname).split('/').filter(Boolean).length === 1 && !noindex;
 const photoCredits = t('footer.photoCreditsBody').split('\n');
 
 const origin = resolveOrigin(Astro.site);
@@ -170,11 +176,25 @@ const googleSiteVerification =
       rel="stylesheet"
     />
     <ClientRouter />
+    <script is:inline>
+      // Application installée : la page occupe tout l’écran, sous l’encoche et la barre d’accueil.
+      if (window.matchMedia('(display-mode: standalone) and (max-width: 1023px)').matches) {
+        var useFullScreen = function (doc) {
+          var viewport = doc.querySelector('meta[name="viewport"]');
+          if (viewport) viewport.content = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+        };
+        useFullScreen(document);
+        document.addEventListener('astro:before-swap', function (event) {
+          useFullScreen(event.newDocument);
+        });
+      }
+    </script>
     <title>{fullTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(structured)} />
   </head>
   <body class="min-h-screen flex flex-col">
     <FloatingNav lang={lang} />
+    <AppShell lang={lang} />
     <svg
       aria-hidden="true"
       class="pointer-events-none fixed h-0 w-0 overflow-hidden"
@@ -225,11 +245,11 @@ const googleSiteVerification =
       </filter>
     </svg>
 
-    <main class="flex-1" data-page-main>
+    <main class="flex-1" data-page-main data-app-titled={isAppTitled || undefined}>
       <slot />
     </main>
 
-    <footer class="bg-earth-900 text-creme-200/80 mt-auto" data-print-hide>
+    <footer class="bg-earth-900 text-creme-200/80 mt-auto" data-site-footer data-print-hide>
       <div
         class="mx-auto max-w-[1200px] px-grid-margin py-16 sm:py-20 grid gap-12 md:grid-cols-[1.35fr_.5fr_.7fr_.75fr]"
         data-stagger
@@ -247,6 +267,7 @@ const googleSiteVerification =
           <p class="mt-5 text-sm leading-relaxed text-creme-200/60">
             {t('footer.tagline')}
           </p>
+          <InstallApp lang={lang} />
         </div>
         <div class="flex flex-col gap-3 text-[10px] uppercase tracking-[.16em]">
           <p class="mb-2 text-creme-200/35">{t('footer.explore')}</p>
@@ -314,6 +335,7 @@ const googleSiteVerification =
 
     <script>
       import LocomotiveScroll from 'locomotive-scroll';
+      import { isAppLayout } from '../lib/app-layout';
 
       let locomotive: LocomotiveScroll | undefined;
       let locomotiveStartTimer: number | undefined;
@@ -363,7 +385,7 @@ const googleSiteVerification =
         teardownMotion();
 
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const skipSmoothScroll = isRecipeCatalogPath(window.location.pathname);
+        const skipSmoothScroll = isAppLayout() || isRecipeCatalogPath(window.location.pathname);
         primeRevealTargets();
 
         if (!reduceMotion && !skipSmoothScroll) {
@@ -497,7 +519,8 @@ const googleSiteVerification =
           transitionReleaseTimer = undefined;
         }
         clearSharedTransition();
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // L’application a ses propres transitions (src/app-shell.ts).
+        if (isAppLayout() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         const transitionEvent = event as Event & { sourceElement?: Element; to?: URL };
         const anchor = transitionEvent.sourceElement?.closest('a');

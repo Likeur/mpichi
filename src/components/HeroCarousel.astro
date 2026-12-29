@@ -55,7 +55,7 @@ const { slides } = Astro.props;
           data-hero-content
           data-index={i}
           data-stagger
-          class:list={['max-w-[790px] transition-all duration-700', i === 0 ? 'opacity-100' : 'hidden']}
+          class:list={['max-w-[790px] transition-opacity duration-700', i === 0 ? 'opacity-100' : 'hidden']}
         >
           <h1 class="text-display-hero whitespace-pre-line text-balance">{slide.title}</h1>
           <p
@@ -122,6 +122,23 @@ const { slides } = Astro.props;
 
     next?.addEventListener('click', handleNext);
 
+    // Au doigt : glisser vers la gauche ou la droite change de recette.
+    let startX = 0;
+    let startY = 0;
+    const handleTouchStart = (event: TouchEvent) => {
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    };
+    const handleTouchEnd = (event: TouchEvent) => {
+      const x = event.changedTouches[0].clientX - startX;
+      const y = event.changedTouches[0].clientY - startY;
+      if (Math.abs(x) < 40 || Math.abs(x) < Math.abs(y) * 1.5) return;
+      goTo((current + (x < 0 ? 1 : -1) + slides.length) % slides.length);
+      resetTimer();
+    };
+    root.addEventListener('touchstart', handleTouchStart, { passive: true });
+    root.addEventListener('touchend', handleTouchEnd, { passive: true });
+
     function resetTimer() {
       if (timer) clearInterval(timer);
       timer = setInterval(() => {
@@ -134,6 +151,8 @@ const { slides } = Astro.props;
     return () => {
       if (timer) clearInterval(timer);
       next?.removeEventListener('click', handleNext);
+      root.removeEventListener('touchstart', handleTouchStart);
+      root.removeEventListener('touchend', handleTouchEnd);
     };
   }
 

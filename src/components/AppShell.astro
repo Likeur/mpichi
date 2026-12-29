@@ -1,0 +1,166 @@
+---
+/**
+ * Habillage de l’application installée : barre de titre, onglets et menu « Plus ».
+ * Présent dans toutes les pages, mais affiché seulement par src/styles/app.css.
+ */
+import { locales, localeNames, type Locale } from '../i18n/config';
+import {
+  localePath,
+  stripLocaleFromPath,
+  switchLocalePath,
+  useTranslations,
+} from '../i18n/utils';
+import FavoriteButton from './FavoriteButton.astro';
+
+interface Props {
+  lang?: Locale;
+}
+
+const lang = Astro.props.lang ?? 'fr';
+const t = useTranslations(lang);
+const path = Astro.url.pathname;
+const [section = '', slug] = stripLocaleFromPath(path).split('/').filter(Boolean);
+// La page 404 n’existe qu’à la racine : on renvoie vers l’accueil de chaque langue.
+const languagePath = section.startsWith('404') ? '/' : path;
+
+const tabs = [
+  { section: '', label: t('nav.home'), icon: 'M4 11 12 4l8 7v9h-5.5v-5.5h-5V20H4z' },
+  {
+    section: 'recettes',
+    label: t('nav.recipes'),
+    icon: 'M7 3v7a2.5 2.5 0 0 1-5 0V3m2.5 0v18M20 21V3c-3 1-5 4-5 8.5 0 1.5 1 2.5 2.5 2.5H20',
+  },
+  {
+    section: 'favoris',
+    label: t('app.favorites'),
+    icon: 'M12 20s-7.2-4.35-9.55-8.5C.64 8.3 2.14 4.5 5.8 3.75A5.45 5.45 0 0 1 12 6.2a5.45 5.45 0 0 1 6.2-2.45c3.66.75 5.16 4.55 3.35 7.75C19.2 15.65 12 20 12 20Z',
+  },
+  {
+    section: 'proposer',
+    label: t('nav.propose'),
+    icon: 'M12 8v8m-4-4h8m5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  },
+];
+const isTab = tabs.some((tab) => tab.section === section);
+
+const moreLinks = [
+  { section: 'guides', label: t('guides.title') },
+  { section: 'regions', label: t('regions.title') },
+  { section: 'categories', label: t('categories.title') },
+  { section: 'faq', label: 'FAQ' },
+  { section: 'mentions-legales', label: t('footer.legal') },
+  { section: 'confidentialite', label: t('footer.privacy') },
+];
+
+const barTitle =
+  (section && [...tabs, ...moreLinks].find((item) => item.section === section)?.label) || 'Mpichi';
+const showBack = Boolean(slug) || !isTab;
+const backHref = localePath(slug ? `/${section}` : '/', lang);
+const isRecipe = section === 'recettes' && Boolean(slug);
+// Fiches qui s’ouvrent sur une photo plein écran (voir data-app-hero).
+const hasHero = isRecipe || (section === 'guides' && Boolean(slug));
+---
+
+<header class="app-bar" data-over-hero={hasHero || undefined} data-app-shell data-print-hide>
+  <div class="app-bar__side">
+    {
+      showBack && (
+        <a href={backHref} class="app-bar__button" aria-label={t('app.back')} data-app-back>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 5-7 7 7 7" />
+          </svg>
+        </a>
+      )
+    }
+  </div>
+  <p class:list={['app-bar__title', !section && 'app-bar__title--brand']}>{barTitle}</p>
+  <div class="app-bar__side app-bar__side--end">
+    {
+      isRecipe && (
+        <>
+          <button type="button" class="app-bar__button" aria-label={t('recipe.share')} data-app-share>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15V3.5m-4 4 4-4 4 4M6 11H5v9.5h14V11h-1" />
+            </svg>
+          </button>
+          <FavoriteButton slug={slug} lang={lang} variant="cream" class="app-bar__button" />
+        </>
+      )
+    }
+  </div>
+</header>
+
+<nav class="app-tabs" aria-label={t('nav.label')} data-app-shell data-print-hide>
+  {
+    tabs.map((tab) => (
+      <a
+        href={localePath(`/${tab.section}`, lang)}
+        aria-current={tab.section === section ? (slug ? 'true' : 'page') : undefined}
+        data-app-tab
+      >
+        <span class="app-tabs__icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={tab.icon} />
+          </svg>
+          {tab.section === 'favoris' && <span class="app-tabs__badge" data-favorites-badge hidden />}
+        </span>
+        <span class="app-tabs__label">{tab.label}</span>
+      </a>
+    ))
+  }
+  <button
+    type="button"
+    aria-haspopup="dialog"
+    aria-current={isTab ? undefined : 'true'}
+    data-app-more
+  >
+    <span class="app-tabs__icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </span>
+    <span class="app-tabs__label">{t('app.more')}</span>
+  </button>
+</nav>
+
+<dialog class="app-sheet" aria-label={t('app.more')} data-app-sheet>
+  {/* Reçoit le focus à l’ouverture : sinon Safari encadre le premier lien. */}
+  <div class="app-sheet__body" tabindex="-1" autofocus>
+    <span class="app-sheet__grip" aria-hidden="true"></span>
+    <ul>
+      {
+        moreLinks.map((link) => (
+          <li>
+            <a
+              href={localePath(`/${link.section}`, lang)}
+              aria-current={link.section === section ? 'page' : undefined}
+            >
+              {link.label}
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p>{t('nav.lang')}</p>
+    <div class="app-segments">
+      {
+        locales.map((locale) => (
+          <a
+            href={switchLocalePath(languagePath, locale)}
+            hreflang={locale}
+            aria-current={locale === lang ? 'true' : undefined}
+            data-lang-switch
+          >
+            {localeNames[locale]}
+          </a>
+        ))
+      }
+    </div>
+    <button type="button" class="app-sheet__close" data-app-sheet-close>{t('pwa.dismiss')}</button>
+  </div>
+</dialog>
+
+<script src="../app-shell.ts"></script>
