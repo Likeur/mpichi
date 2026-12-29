@@ -54,11 +54,12 @@
         if (!('caches' in window) || !(await caches.has('pages'))) return;
         const cache = await caches.open('pages');
         const list = document.querySelector('#saved ul');
-        for (const request of await cache.keys()) {
-          const { pathname } = new URL(request.url);
+        // Safari garde parfois deux copies d’une page enregistrée deux fois en même temps.
+        const paths = new Set((await cache.keys()).map((request) => new URL(request.url).pathname));
+        for (const pathname of paths) {
           const pageLocale = (pathname.match(/^\/(en|ln)(?=\/|$)/) || [])[1] || 'fr';
           if (pageLocale !== locale) continue;
-          const response = await cache.match(request);
+          const response = await cache.match(pathname);
           const page = new DOMParser().parseFromString(await response.text(), 'text/html');
           const link = document.createElement('a');
           link.href = pathname;

@@ -31,7 +31,7 @@ export const ui = {
     'pwa.offlineReady': 'Les pages consultées restent disponibles hors connexion',
     'pwa.dismiss': 'Fermer',
     'pwa.install': 'Installer Mpichi',
-    'pwa.installIos': 'Touchez le bouton Partager du navigateur, puis « Sur l’écran d’accueil ».',
+    'pwa.installIos': 'Touchez Partager (dans le menu ⋯ sur les iPhone récents), puis « Sur l’écran d’accueil ». Si l’option n’apparaît pas, touchez « En voir plus ».',
     'footer.tagline':
 
       'Un catalogue de recettes congolaises racontées par leurs gestes, leurs régions et celles et ceux qui les transmettent.',
@@ -86,7 +86,7 @@ export const ui = {
     'home.carnet.body':
       'Trois portes d’entrée dans une cuisine congolaise plurielle, de la feuille de manioc au poisson du fleuve.',
     'recipes.title': 'Recettes',
-    'recipes.pageTitle': 'Recettes congolaises — catalogue searchable',
+    'recipes.pageTitle': 'Recettes congolaises — catalogue et recherche',
     'recipes.hero': 'Les recettes.',
     'recipes.intro':
       'Recherchez par nom local (saka-saka, mwamba, kwanga…) ou par région : le catalogue Mpichi répertorie gestes, territoires et histoires.',
@@ -351,7 +351,7 @@ export const ui = {
     'pwa.offlineReady': 'Pages you visit stay available offline',
     'pwa.dismiss': 'Dismiss',
     'pwa.install': 'Install Mpichi',
-    'pwa.installIos': 'Tap your browser’s Share button, then “Add to Home Screen”.',
+    'pwa.installIos': 'Tap Share (inside the ⋯ menu on recent iPhones), then “Add to Home Screen”. If you don’t see it, expand the list of actions.',
     'footer.tagline':
 
       'A catalogue of Congolese recipes told through their gestures, their regions, and the people who pass them on.',
@@ -670,7 +670,7 @@ export const ui = {
     'pwa.offlineReady': 'Nkasa oyo otali ekotikala ata internet ezali te',
     'pwa.dismiss': 'Kokanga',
     'pwa.install': 'Kotya Mpichi na telefone',
-    'pwa.installIos': 'Finá bouton Partager ya navigateur, sima « Sur l’écran d’accueil ».',
+    'pwa.installIos': 'Finá Partager (na menu ⋯ na ba iPhone ya sika), sima « Sur l’écran d’accueil ». Soki emonani te, finá « En voir plus ».',
     'footer.tagline':
       'Kataloge ya ba recettes ya Congo oyo elobami na ba gestes na yango, biteni na yango, mpe bato oyo basalaka yango.',
     'footer.explore': 'Kotála',
