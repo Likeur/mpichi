@@ -1,4 +1,5 @@
 ---
+import { photo } from '../lib/photos';
 import type { Locale } from '../i18n/config';
 import type { LocalizedRecipeVariant } from '../i18n/utils';
 import { useTranslations } from '../i18n/utils';
@@ -27,7 +28,7 @@ const t = useTranslations(lang);
               {variant.image ? (
                 <span class="relative block size-[4.5rem] shrink-0 overflow-hidden bg-earth-900/5 sm:size-20">
                   <img
-                    src={variant.image}
+                    src={photo(variant.image, 480).src}
                     alt={variant.imageAlt ?? ''}
                     width="160"
                     height="160"

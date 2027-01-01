@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/config';
 import { localePath, localizeRecipe, useTranslations } from '../i18n/utils';
+import { photo } from '../lib/photos';
 import { regionSlugFromKey } from '../lib/taxonomy';
 import FavoriteButton from './FavoriteButton.astro';
 
@@ -18,18 +19,15 @@ const localized = localizeRecipe(recipe, lang);
 const href = localePath(`/recettes/${localized.slug}`, lang);
 const regionSlug = regionSlugFromKey(recipe.data.region);
 const regionHref = regionSlug ? localePath(`/regions/${regionSlug}`, lang) : undefined;
-const imageAt = (width: number) =>
-  localized.image.replace(/([?&]width=)\d+/, `$1${width}`);
-const cardImage = imageAt(720);
-const cardSrcSet = `${imageAt(480)} 480w, ${imageAt(720)} 720w, ${imageAt(960)} 960w`;
+const cardPhoto = photo(localized.image, 720);
 ---
 
 <article class="group relative flex h-full flex-col" data-recipe-card>
   <div class="relative overflow-hidden bg-aged-oak/10">
     <a href={href} class="block">
       <img
-        src={cardImage}
-        srcset={cardSrcSet}
+        src={cardPhoto.src}
+        srcset={cardPhoto.srcset}
         alt={localized.imageAlt}
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : 'auto'}

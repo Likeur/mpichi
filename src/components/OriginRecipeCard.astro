@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/config';
 import { localePath, localizeRecipe } from '../i18n/utils';
+import { photo } from '../lib/photos';
 
 interface Props {
   recipe: CollectionEntry<'recettes'>;
@@ -12,10 +13,7 @@ const lang = Astro.props.lang ?? 'fr';
 const { recipe } = Astro.props;
 const localized = localizeRecipe(recipe, lang);
 const href = localePath(`/recettes/${localized.slug}`, lang);
-const imageAt = (width: number) =>
-  localized.image.replace(/([?&]width=)\d+/, `$1${width}`);
-const cardImage = imageAt(640);
-const cardSrcSet = `${imageAt(400)} 400w, ${imageAt(640)} 640w, ${imageAt(800)} 800w`;
+const cardPhoto = photo(localized.image, 640);
 ---
 
 <a
@@ -24,8 +22,8 @@ const cardSrcSet = `${imageAt(400)} 400w, ${imageAt(640)} 640w, ${imageAt(800)} 
 >
   <div class="relative aspect-[4/5] overflow-hidden bg-aged-oak">
     <img
-      src={cardImage}
-      srcset={cardSrcSet}
+      src={cardPhoto.src}
+      srcset={cardPhoto.srcset}
       alt={localized.imageAlt}
       loading="lazy"
       decoding="async"

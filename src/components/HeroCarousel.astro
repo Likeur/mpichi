@@ -1,4 +1,5 @@
 ---
+import { photo } from '../lib/photos';
 import PillButton from './PillButton.astro';
 
 export interface HeroSlide {
@@ -32,7 +33,8 @@ const { slides } = Astro.props;
         aria-hidden={i !== 0}
       >
         <img
-          src={slide.image}
+          {...photo(slide.image, 1600)}
+          sizes="(max-width: 640px) 200vw, 100vw"
           alt={slide.imageAlt}
           class="h-full w-full object-cover scale-[1.015]"
           style={`object-position: ${slide.imagePosition ?? 'center'}`}

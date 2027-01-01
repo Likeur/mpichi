@@ -308,7 +308,7 @@ export const ui = {
       'Votre navigateur peut conserver localement vos recettes favorites et, le cas échéant, votre position dans le catalogue. Ces données restent sur votre appareil et ne sont pas transmises à Mpichi.',
     'privacy.external.title': 'Services externes',
     'privacy.external.body':
-      'Les polices sont chargées depuis Google Fonts et certaines photographies depuis Wikimedia Commons. Les propositions de recettes passent par Formspree. Lors de ces chargements ou envois, ces services peuvent recevoir des informations techniques (adresse IP, navigateur, heure de la requête) conformément à leurs propres politiques.',
+      'Les polices sont chargées depuis Google Fonts et les miniatures de vidéos depuis YouTube. Les propositions de recettes passent par Formspree. Lors de ces chargements ou envois, ces services peuvent recevoir des informations techniques (adresse IP, navigateur, heure de la requête) conformément à leurs propres politiques.',
     'privacy.cookies.title': 'Cookies et mesure d’audience',
     'privacy.cookies.body':
       'Mpichi utilise Google Analytics (G-WLFG0GGT90) pour mesurer l’audience de façon agrégée (pages vues, favoris, recherches catalogue, propositions, partages). Aucun cookie publicitaire n’est déposé. Vous pouvez limiter la mesure via les réglages de votre navigateur ou des extensions de protection de la vie privée.',
@@ -630,7 +630,7 @@ export const ui = {
       'Your browser may store your saved recipes locally and, when needed, your position in the catalogue. This data stays on your device and is not sent to Mpichi.',
     'privacy.external.title': 'External services',
     'privacy.external.body':
-      'Fonts are loaded from Google Fonts and some photographs from Wikimedia Commons. Recipe suggestions go through Formspree. During those loads or submissions, those services may receive technical information (IP address, browser, request time) according to their own policies.',
+      'Fonts are loaded from Google Fonts and video thumbnails from YouTube. Recipe suggestions go through Formspree. During those loads or submissions, those services may receive technical information (IP address, browser, request time) according to their own policies.',
     'privacy.cookies.title': 'Cookies and analytics',
     'privacy.cookies.body':
       'Mpichi uses Google Analytics (G-WLFG0GGT90) for aggregated audience measurement (page views, favorites, catalogue search, suggestions, shares). No advertising cookies are set. You can limit measurement through your browser settings or privacy extensions.',
@@ -949,7 +949,7 @@ export const ui = {
       'Navigateur na yo ekoki kobomba ba recettes oyo obombí awa moko, mpe soki esengeli, esika na yo na kataloge. Ba données oyo etikali na telefóni to ordinateur na yo mpe elongwani te na Mpichi.',
     'privacy.external.title': 'Ba services ya libanda',
     'privacy.external.body':
-      'Ba fonts euti na Google Fonts mpe bilili mosusu na Wikimedia Commons. Ba propositions ya recettes eleka na Formspree. Na ba chargements to ba envois wana, ba services wana bakoki kozwa sango technique (adresse IP, navigateur, tango ya demande) na ndenge ya politiques na yango.',
+      'Ba fonts euti na Google Fonts mpe bilili ya ba vidéos na YouTube. Ba propositions ya recettes eleka na Formspree. Na ba chargements to ba envois wana, ba services wana bakoki kozwa sango technique (adresse IP, navigateur, tango ya demande) na ndenge ya politiques na yango.',
     'privacy.cookies.title': 'Ba cookies mpe mesure ya audience',
     'privacy.cookies.body':
       'Mpichi esalelaka Google Analytics (G-WLFG0GGT90) mpo na mesure ya audience oyo ekangami (ba pages, ba oyo nabombí, boluki na kataloge, propositions, partages). Cookie ya publicité moko te. Okoki kokanga mesure na paramètres ya navigateur to ba extensions ya bobateli.',
