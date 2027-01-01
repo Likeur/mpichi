@@ -649,6 +649,11 @@ const catalogJsonLd = {
   }
 
   // Dès l’échange des pages, pour que la transition montre déjà la liste filtrée.
-  document.addEventListener('astro:after-swap', initRecipeSearch);
+  // Au retour, Astro a déjà replacé la page : filtrer la liste ne doit pas la déplacer.
+  document.addEventListener('astro:after-swap', () => {
+    const { scrollX, scrollY } = window;
+    initRecipeSearch();
+    window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
+  });
   document.addEventListener('astro:page-load', initRecipeSearch);
 </script>
