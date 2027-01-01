@@ -1,7 +1,7 @@
 ---
 title: Bananes au caramel
 seoTitle: Recette bananes au caramel
-description: "Recette de bananes au caramel : bananes douces poêlées dans un caramel sucre-beurre — dessert rapide nationwide, distinct des beignets de banane."
+description: "Recette de bananes au caramel : bananes douces poêlées dans un caramel sucre-beurre — dessert rapide de toute la RDC, distinct des beignets de banane."
 region: Toute la RDC
 image: https://commons.wikimedia.org/wiki/Special:Redirect/file/Bananas%20Foster.jpg?width=1600
 imageAlt: Bananes nappées de caramel, dessert

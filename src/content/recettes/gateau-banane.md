@@ -1,7 +1,7 @@
 ---
 title: Gâteau à la banane
 seoTitle: "Recette gâteau banane — cake plantain ou banane douce"
-description: "Recette de gâteau à la banane : cake moelleux aux bananes écrasées — dessert / goûter nationwide, cousin du gâteau arachide et du gâteau manioc."
+description: "Recette de gâteau à la banane : cake moelleux aux bananes écrasées — dessert / goûter de toute la RDC, cousin du gâteau arachide et du gâteau manioc."
 region: Toute la RDC
 image: https://commons.wikimedia.org/wiki/Special:Redirect/file/Banana%20cake%202.jpg?width=1600
 imageAlt: Gâteau à la banane coupé en parts

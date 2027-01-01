@@ -4971,7 +4971,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
   },
   "gateau-arachide": {
     "title": "Gâteau à l'arachide",
-    "description": "gâteau à l'nguba : cake moelleux à la pâte ou farine d'nguba — dessert / goûter nationwide, cousin ya gâteau au manioc.",
+    "description": "gâteau à l'nguba : cake moelleux à la pâte ou farine d'nguba — dessert / goûter ya RDC mobimba, cousin ya gâteau au manioc.",
     "region": "Na RDC mobimba",
     "imageAlt": "Gâteau ou cake à l'nguba coupé",
     "prepTime": "min. 20",
@@ -5004,7 +5004,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
   },
   "bananes-caramel": {
     "title": "Bananes ya caramel",
-    "description": "bananes au caramel : bananes douces poêlées dans un caramel sucre-beurre — dessert rapide nationwide, distinct ya beignets ya banane.",
+    "description": "bananes au caramel : bananes douces poêlées dans un caramel sucre-beurre — dessert rapide ya RDC mobimba, distinct ya beignets ya banane.",
     "region": "Na RDC mobimba",
     "imageAlt": "Bananes nappées de caramel, dessert",
     "prepTime": "min. 10",
@@ -5035,7 +5035,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
   },
   "lait-caille": {
     "title": "Lait caillé",
-    "description": "lait caillé : lait laissé aciduler proprement jusqu'à prise douce — dessert / goûter nationwide, servi nature ou sucré.",
+    "description": "lait caillé : lait laissé aciduler proprement jusqu'à prise douce — dessert / goûter ya RDC mobimba, servi nature ou sucré.",
     "region": "Na RDC mobimba",
     "imageAlt": "Bol de lait caillé",
     "prepTime": "min. 10 + 12 à ngonga 24 de prise",
@@ -5065,7 +5065,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
   },
   "bonbons-arachide": {
     "title": "Bonbons d'arachide",
-    "description": "bonbons d'nguba : nguba grillées liées au caramel ya sucre — confiserie croquante nationwide, distincte ya gâteau à l'nguba.",
+    "description": "bonbons d'nguba : nguba grillées liées au caramel ya sucre — confiserie croquante ya RDC mobimba, distincte ya gâteau à l'nguba.",
     "region": "Na RDC mobimba",
     "imageAlt": "Bonbons d'nguba au caramel",
     "prepTime": "min. 15",
@@ -5458,7 +5458,7 @@ export const recipeTranslationsLn: Record<string, RecipeTranslation> = {
   },
   "gateau-banane": {
     "title": "Gâteau ya libuma",
-    "description": "gâteau à la banane : cake moelleux aux bananes mikatami — dessert / goûter nationwide, cousin ya gâteau nguba mpe ya gâteau manioc.",
+    "description": "gâteau à la banane : cake moelleux aux bananes mikatami — dessert / goûter ya RDC mobimba, cousin ya gâteau nguba mpe ya gâteau manioc.",
     "region": "Na RDC mobimba",
     "imageAlt": "Gâteau à la banane coupé en parts",
     "prepTime": "min. 20",

@@ -1,7 +1,7 @@
 ---
 title: Gâteau à l'arachide
 seoTitle: Recette gâteau arachide — cake congolaise
-description: "Recette de gâteau à l’arachide : cake moelleux à la pâte ou farine d’arachide — dessert / goûter nationwide, cousin du gâteau au manioc."
+description: "Recette de gâteau à l’arachide : cake moelleux à la pâte ou farine d’arachide — dessert / goûter de toute la RDC, cousin du gâteau au manioc."
 region: Toute la RDC
 image: https://commons.wikimedia.org/wiki/Special:Redirect/file/Peanut%20or%20groundnut%20cake%2002.jpg?width=1600
 imageAlt: Gâteau ou cake à l'arachide coupé

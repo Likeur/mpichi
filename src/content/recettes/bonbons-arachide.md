@@ -1,7 +1,7 @@
 ---
 title: Bonbons d'arachide
 seoTitle: Recette bonbons d'arachide — confiserie
-description: "Recette de bonbons d’arachide : arachides grillées liées au caramel de sucre — confiserie croquante nationwide, distincte du gâteau à l’arachide."
+description: "Recette de bonbons d’arachide : arachides grillées liées au caramel de sucre — confiserie croquante de toute la RDC, distincte du gâteau à l’arachide."
 region: Toute la RDC
 image: https://commons.wikimedia.org/wiki/Special:Redirect/file/Bonbon%20arachide%2002.jpg?width=1600
 imageAlt: Bonbons d'arachide au caramel

@@ -1,7 +1,7 @@
 ---
 title: Lait caillé
 seoTitle: Recette lait caillé — dessert / boisson
-description: "Recette de lait caillé : lait laissé aciduler proprement jusqu’à prise douce — dessert / goûter nationwide, servi nature ou sucré."
+description: "Recette de lait caillé : lait laissé aciduler proprement jusqu’à prise douce — dessert / goûter de toute la RDC, servi nature ou sucré."
 region: Toute la RDC
 image: https://commons.wikimedia.org/wiki/Special:Redirect/file/Lait%20caill%C3%A9%2001.jpg?width=1600
 imageAlt: Bol de lait caillé
