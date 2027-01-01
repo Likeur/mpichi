@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EditorialRecipeCard from '../../components/EditorialRecipeCard.astro';
 import type { Locale } from '../../i18n/config';
 import { localePath, localizeGuide, schemaLanguage, useTranslations } from '../../i18n/utils';
+import { photo } from '../../lib/photos';
 import { slugFromRecipeId } from '../../lib/recipe-theme';
 import { renderMarkdown } from '../../lib/markdown';
 import { absoluteUrl } from '../../lib/site';
@@ -94,7 +95,8 @@ const breadcrumbJsonLd = {
 >
   <header class="relative min-h-[56svh] flex items-end overflow-hidden" data-app-hero>
     <img
-      src={localized.image}
+      {...photo(localized.image, 1600)}
+      sizes="100vw"
       alt={localized.imageAlt}
       class="absolute inset-0 h-full w-full object-cover"
       fetchpriority="high"

@@ -1,14 +1,10 @@
 // @ts-check
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import AstroPWA from '@vite-pwa/astro';
+import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 import tailwindcss from '@tailwindcss/vite';
 
 const site = process.env.SITE || 'https://mpichi.likeur.xyz';
-
-const offlinePage = readFileSync(new URL('./public/offline.html', import.meta.url));
 
 export default defineConfig({
   site,
@@ -48,6 +44,12 @@ export default defineConfig({
     }),
     AstroPWA({
       registerType: 'prompt',
+      // L’enregistrement est fait par src/pwa.ts.
+      injectRegister: false,
+      // Seule la page de secours est préchargée ; le reste est gardé à la consultation.
+      includeAssets: ['offline.html'],
+      includeManifestIcons: false,
+      includeManifestShortcutIcons: false,
       manifest: {
         name: 'Mpichi — Catalogue de recettes congolaises',
         short_name: 'Mpichi',
@@ -134,16 +136,10 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
-        // Seule la page de secours est préchargée ; le reste est gardé à la consultation.
-        // Déclarée ici et non via globPatterns, car le plugin retirerait « .html » de l’URL.
+      generateSW: {
         globPatterns: [],
-        additionalManifestEntries: [
-          {
-            url: '/offline.html',
-            revision: createHash('md5').update(offlinePage).digest('hex'),
-          },
-        ],
+        // Sinon le plugin retirerait « .html » de l’URL, qui n’existerait plus en ligne.
+        manifestTransforms: [],
         // Sinon le plugin servirait une page précachée pour toutes les navigations.
         navigateFallback: undefined,
         // Actif dès la première visite et à chaque déploiement : les pages venant
@@ -198,6 +194,23 @@ export default defineConfig({
             },
           },
           {
+            // Photos des recettes, hébergées sur le site.
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && url.pathname.startsWith('/images/photos/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'photos',
+              expiration: {
+                maxEntries: 120,
+                maxAgeSeconds: 60 * 60 * 24 * 60,
+                purgeOnQuotaError: true,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
+          {
             urlPattern: ({ request, sameOrigin }) => sameOrigin && request.destination === 'image',
             handler: 'StaleWhileRevalidate',
             options: {
@@ -226,21 +239,6 @@ export default defineConfig({
               expiration: {
                 maxEntries: 30,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/commons\.wikimedia\.org\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'wikimedia-images',
-              expiration: {
-                maxEntries: 80,
-                maxAgeSeconds: 60 * 60 * 24 * 30,
-                purgeOnQuotaError: true,
               },
               cacheableResponse: {
                 statuses: [0, 200],

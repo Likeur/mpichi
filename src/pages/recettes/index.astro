@@ -16,6 +16,7 @@ import {
 import type { UiKey } from '../../i18n/ui';
 import { absoluteUrl } from '../../lib/site';
 import { pageCanonical, resolveOrigin } from '../../lib/seo';
+import { photo } from '../../lib/photos';
 import { slugFromRecipeId } from '../../lib/recipe-theme';
 import { aliasSearchBlob } from '../../lib/aliases';
 
@@ -75,7 +76,7 @@ const shuffleRecipes = recipes
     slug: localized.slug,
     title: localized.title,
     region: localized.region ?? '',
-    image: localized.image,
+    image: photo(localized.image, 960).src,
     imageAlt: localized.imageAlt,
     href: localePath(`/recettes/${localized.slug}`, lang),
   }));
@@ -649,6 +650,11 @@ const catalogJsonLd = {
   }
 
   // Dès l’échange des pages, pour que la transition montre déjà la liste filtrée.
-  document.addEventListener('astro:after-swap', initRecipeSearch);
+  // Au retour, Astro a déjà replacé la page : filtrer la liste ne doit pas la déplacer.
+  document.addEventListener('astro:after-swap', () => {
+    const { scrollX, scrollY } = window;
+    initRecipeSearch();
+    window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
+  });
   document.addEventListener('astro:page-load', initRecipeSearch);
 </script>

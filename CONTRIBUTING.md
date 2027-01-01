@@ -23,7 +23,7 @@ Le contenu source des recettes est rédigé en FR ; l’EN est un overlay dans
 
 ## Prérequis (code & contenu Markdown)
 
-- Node.js **18+** (recommandé : 20 LTS)
+- Node.js **22.23.4** ou plus récent
 - npm
 - Fork du dépôt [Likeur/mpichi](https://github.com/Likeur/mpichi)
 
@@ -53,6 +53,7 @@ npm run ci
    - Wikimedia Commons : URL `Special:Redirect/file/…` + `imageCredit` +
      `imageCreditUrl`
    - ou fichier local dans `public/images/recettes/`
+   - puis `npm run photos`, et ajouter au commit les fichiers créés
 4. Vérifier que la fiche s’affiche en FR et EN, et que `npm run ci` passe.
 
 ### Principes éditoriaux

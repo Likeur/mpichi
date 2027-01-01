@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EditorialRecipeCard from '../../components/EditorialRecipeCard.astro';
 import FavoriteButton from '../../components/FavoriteButton.astro';
 import PillButton from '../../components/PillButton.astro';
+import { photo } from '../../lib/photos';
 import { slugFromRecipeId } from '../../lib/recipe-theme';
 import type { Locale } from '../../i18n/config';
 import type { UiKey } from '../../i18n/ui';
@@ -189,8 +190,7 @@ const breadcrumbJsonLd = {
 >
   <header class="relative min-h-[70svh] flex items-end overflow-hidden" data-nav-surface="dark" data-app-hero>
     <img
-      src={localized.image.replace(/([?&]width=)\d+/, '$11200')}
-      srcset={`${localized.image.replace(/([?&]width=)\d+/, '$1720')} 720w, ${localized.image.replace(/([?&]width=)\d+/, '$11200')} 1200w, ${localized.image.replace(/([?&]width=)\d+/, '$11600')} 1600w`}
+      {...photo(localized.image, 960)}
       sizes="100vw"
       alt={localized.imageAlt}
       class="absolute inset-0 h-full w-full object-cover"

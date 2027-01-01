@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const recettes = defineCollection({
@@ -10,13 +11,13 @@ const recettes = defineCollection({
     description: z.string(),
     region: z.string().optional(),
     image: z.string().refine(
-      (value) => value.startsWith('/') || z.string().url().safeParse(value).success,
+      (value) => value.startsWith('/') || z.url().safeParse(value).success,
       'L’image doit être une URL absolue ou un chemin public commençant par /',
     ),
     imageAlt: z.string(),
     imagePosition: z.string().default('center'),
     imageCredit: z.string(),
-    imageCreditUrl: z.string().url(),
+    imageCreditUrl: z.url(),
     category: z.enum(['plat', 'accompagnement', 'boisson', 'dessert']),
     prepTime: z.string(),
     cookTime: z.string(),
@@ -31,10 +32,10 @@ const recettes = defineCollection({
     /** Tutoriel YouTube externe (crédit obligatoire). */
     video: z
       .object({
-        youtube: z.string().url(),
+        youtube: z.url(),
         title: z.string(),
         credit: z.string(),
-        creditUrl: z.string().url().optional(),
+        creditUrl: z.url().optional(),
       })
       .optional(),
     /** Autres façons de préparer le même plat (affichées en accordéon). */
@@ -47,13 +48,13 @@ const recettes = defineCollection({
           image: z
             .string()
             .refine(
-              (value) => value.startsWith('/') || z.string().url().safeParse(value).success,
+              (value) => value.startsWith('/') || z.url().safeParse(value).success,
               'L’image doit être une URL absolue ou un chemin public commençant par /',
             )
             .optional(),
           imageAlt: z.string().optional(),
           imageCredit: z.string().optional(),
-          imageCreditUrl: z.string().url().optional(),
+          imageCreditUrl: z.url().optional(),
           ingredients: z.array(z.string()),
           steps: z.array(z.string()),
         }),
@@ -72,12 +73,12 @@ const guides = defineCollection({
     description: z.string(),
     intro: z.string(),
     image: z.string().refine(
-      (value) => value.startsWith('/') || z.string().url().safeParse(value).success,
+      (value) => value.startsWith('/') || z.url().safeParse(value).success,
       'L’image doit être une URL absolue ou un chemin public commençant par /',
     ),
     imageAlt: z.string(),
     imageCredit: z.string(),
-    imageCreditUrl: z.string().url(),
+    imageCreditUrl: z.url(),
     relatedRecipes: z.array(z.string()).default([]),
     order: z.number().default(0),
   }),
